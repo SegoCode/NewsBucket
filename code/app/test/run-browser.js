@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
-const MINIAPP_DIR = path.resolve(
+const APP_DIR = path.resolve(
 	path.dirname(fileURLToPath(import.meta.url)),
 	"..",
 );
@@ -23,8 +23,8 @@ const serve = (request, response) => {
 			const requestPath = decodeURIComponent(
 				new URL(request.url, "http://localhost").pathname,
 			);
-			const filePath = path.resolve(MINIAPP_DIR, `.${requestPath}`);
-			const relativePath = path.relative(MINIAPP_DIR, filePath);
+			const filePath = path.resolve(APP_DIR, `.${requestPath}`);
+			const relativePath = path.relative(APP_DIR, filePath);
 			if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
 				response.writeHead(403);
 				response.end();

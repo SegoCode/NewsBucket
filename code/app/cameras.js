@@ -27,7 +27,7 @@ export const pairAt = (ids, page) =>
 export const nextPage = (count, page) =>
     count < 3 ? page : (page + 1) % Math.ceil(count / 2);
 
-const CAMERAS = 'https://raw.githubusercontent.com/SegoCode/NewsBucket/main/code/miniapp/livecameras.json';
+const CAMERAS = 'https://raw.githubusercontent.com/SegoCode/NewsBucket/main/code/app/livecameras.json';
 const CACHE_KEY = 'nb-cams';
 const CACHE_MS = 6 * 60 * 60 * 1000;
 

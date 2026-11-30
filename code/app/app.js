@@ -6,9 +6,7 @@ import { fetchFinanceSpikes } from './finance-spikes.js';
 import { fetchFxRate } from './fx-rate.js';
 import { createChrome } from './chrome.js';
 import { createLive } from './live.js';
-import { pipelineItems } from './pipeline.js';
-import { createDiag } from './diag.js';
-import { createPlace, getPlace, setPlace, watchPlace, PREFECTURES, prefectureFor } from './place.js';
+import { createPlace, getPlace, setPlace } from './place.js';
 import { TOKYO, inJapan } from './cameras.js';
 
 const topic = document.getElementById('topic');
@@ -20,7 +18,6 @@ const telegram = !!(native?.initData && native.MainButton);
 const tg = telegram ? native : createChrome();
 const platform = native?.initData ? native : tg;
 const { setLive, swapLang, syncLive, setCameras } = createLive({ tg, live, topic, place: getPlace, telegram });
-const syncDiag = createDiag(document.getElementById('diag'));
 let syncLocation = () => {};
 
 const pickLang = tag => {
@@ -96,7 +93,7 @@ const jmaDownItem = lang => ({
 
 try {
     const saved = JSON.parse(localStorage.getItem('nb') || '{}');
-    if (saved.t) topic.value = saved.t;
+    if (saved.t && [...topic.options].some(o => o.value === saved.t)) topic.value = saved.t;
     if (saved.l) lang.value = saved.l;
     else lang.value = autoLang();
 } catch {
@@ -111,13 +108,10 @@ async function load() {
     if (!(topic.value === 'japan' && paintedTopic === 'japan' && feed.querySelector('article'))) {
         feed.innerHTML = '<div id="status">Loading…</div>';
     }
-    syncDiag(topic.value === 'status');
     const outagesP = topic.value === 'tech' ? fetchCloudOutages() : null;
     let items = [];
     try {
-        if (topic.value === 'status') {
-            items = await pipelineItems();
-        } else if (topic.value === 'japan') {
+        if (topic.value === 'japan') {
             japanBusy = true;
             const coords = japanCoords(lastAlertCoords);
             weatherKey = coordsKey(coords);
@@ -170,7 +164,7 @@ async function load() {
             else render(outages, feed);
         });
     }
-    if (topic.value !== 'status' && items.length) {
+    if (items.length) {
         feed.insertAdjacentHTML('beforeend', `<p>${{ en: 'YESTERDAY', es: 'AYER', jp: '昨日' }[lang.value] || 'YESTERDAY'}</p>`);
         const prev = await fetchYesterday(topic.value, lang.value);
         if (gen !== loadGen || !prev.length) {
@@ -236,7 +230,7 @@ if (platform) {
             if (weatherKey === key) weatherKey = '';
         });
     };
-    const { requestLocation, syncWatch, fetchIp, setManual, resetManual } = createPlace({
+    const { requestLocation, syncWatch, fetchIp } = createPlace({
         native,
         onCoords: applyWeather,
     });
@@ -251,27 +245,6 @@ if (platform) {
     fetchIp();
     if (!navigator.geolocation?.watchPosition || topic.value !== 'japan') requestLocation();
     syncLocation();
-    const pref = document.getElementById('diag-pref');
-    pref.append(new Option('', ''), ...PREFECTURES.map(p => new Option(p.name, p.iso)));
-    const syncPref = () => {
-        if (getPlace().source === 'Manual') return;
-        pref.value = prefectureFor(getPlace())?.iso || '';
-    };
-    watchPlace(syncPref);
-    syncPref();
-    document.getElementById('diag-ask').onclick = () => {
-        platform.HapticFeedback?.selectionChanged();
-        if (!resetManual()) requestLocation({ force: true });
-    };
-    pref.onchange = () => {
-        platform.HapticFeedback?.selectionChanged();
-        if (!pref.value) {
-            resetManual();
-            syncPref();
-            return;
-        }
-        setManual(pref.value);
-    };
     tg.MainButton.setText('LIVE NEWS');
     tg.MainButton.onClick(() => live.hidden ? setLive(true) : swapLang());
     tg.SecondaryButton?.onClick(setCameras);

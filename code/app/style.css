@@ -59,7 +59,6 @@ h2 {
 
 .sources,
 #status,
-#diag dt,
 #feed p,
 #live > p {
     color: var(--tg-theme-hint-color, #888);
@@ -72,7 +71,6 @@ h2 {
 }
 
 #status,
-#diag dl,
 #feed p,
 #live > p {
     font-size: .82em;
@@ -87,12 +85,7 @@ article.high {
     border: 2px solid #ff3b30;
 }
 
-article.ok {
-    border: 2px solid #34c759;
-}
-
-article.medium,
-article.running {
+article.medium {
     border: 2px solid #f1c40f;
 }
 
@@ -135,7 +128,6 @@ article.weather-l5 {
 }
 
 article.quake-recent,
-article.running,
 article.weather-l4,
 article.weather-l5 {
     animation: blink-border 0.8s step-end infinite;
@@ -143,7 +135,6 @@ article.weather-l5 {
 
 @media (prefers-reduced-motion: reduce) {
     article.quake-recent,
-    article.running,
     article.weather-l4,
     article.weather-l5 {
         animation: none;
@@ -177,8 +168,7 @@ article[onclick] {
     display: none;
 }
 
-#chrome button,
-#diag button {
+#chrome button {
     flex: 1;
     padding: 12px 14px;
     font: inherit;
@@ -209,8 +199,7 @@ article[onclick] {
 }
 
 #BackButton,
-#SecondaryButton,
-#diag button {
+#SecondaryButton {
     background: var(--tg-theme-secondary-bg-color, #f1f1f1);
 }
 
@@ -256,7 +245,6 @@ article[onclick] {
     color: #888;
 }
 
-#diag hr,
 #feed p::before,
 #feed p::after {
     border: 0;
@@ -278,37 +266,11 @@ article[onclick] {
     margin: 0;
 }
 
-#diag button,
-#diag select {
-    width: 100%;
-    margin-bottom: 8px;
-}
-
-#diag dl {
-    display: grid;
-    grid-template-columns: 7.5em 1fr;
-    gap: 8px 12px;
-    padding: 8px 10px;
-}
-
-#diag-ip {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-#diag .ok,
 h2 .ok,
 .sources .ok {
     color: #34c759;
 }
 
-#diag .medium {
-    color: #f1c40f;
-}
-
-#diag .high,
 h2 .high,
 .sources .high {
     color: #ff3b30;

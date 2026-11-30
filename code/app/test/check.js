@@ -1,4 +1,5 @@
 import { createChrome } from '../chrome.js';
+import { getPlace } from '../place.js';
 import { TOKYO, inJapan, nearest, nearestTwo, nextPage, pairAt } from '../cameras.js';
 
 const scenario = new URLSearchParams(location.search).get('s') || 'feed';
@@ -18,7 +19,6 @@ const wait = async (fn, ms = 3000, msg = 'ready') => {
 
 const log = [];
 const ok = (cond, msg) => { log.push(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); };
-let sawEnd = false;
 let sawNewsFirst = false;
 let sawJapanHeld = false;
 let sawJapanSwitch = false;
@@ -39,19 +39,10 @@ const mapsQuery = a => {
     catch { return ''; }
 };
 
-const pickPref = name => {
-    const sel = $('#diag-pref');
-    const opt = [...sel.options].find(o => o.textContent === name);
-    sel.value = opt?.value || '';
-    sel.dispatchEvent(new Event('change'));
-};
-const prefVal = () => $('#diag-pref').value;
-const prefOpts = () => [...$('#diag-pref').options].filter(o => o.value);
 const goJapan = () => {
     $('#topic').value = 'japan';
     $('#topic').dispatchEvent(new Event('change'));
 };
-const placeText = () => $('#diag-place').textContent;
 
 
 const CHROME = {
@@ -188,7 +179,6 @@ const COUNT = {
     'cluster-yday': 2,
     'topic-switch': 3,
     'lang-switch': 3,
-    'end-mark': 3,
     yesterday: 2,
     'yesterday-stale': 2,
     'yesterday-sha': 2,
@@ -204,7 +194,7 @@ const COUNT = {
     'weather-down': 2,
     'weather-down-jp': 1,
     'weather-html': 1,
-    'weather-city': 5,
+    'weather-city': 3,
     'weather-tg': 3,
     'weather-level': 1,
     'weather-stale': 3,
@@ -212,48 +202,7 @@ const COUNT = {
     'weather-nolm': 3,
     'weather-no-c20': 1,
     'weather-panel': 1,
-    'status-ok': 5,
-    'status-running': 5,
-    'status-fail': 5,
-    'status-empty': 0,
-    'status-mixed': 5,
-    'status-leave': 5,
-    'status-cache': 5,
-    'status-post': 5,
     'watch-stop': 0,
-    diag: 5,
-    'diag-gps': 5,
-    'diag-ip-gps': 5,
-    'diag-none': 5,
-    'diag-denied': 5,
-    'diag-ask': 5,
-    'diag-github': 5,
-    'diag-403': 5,
-    'diag-coords': 5,
-    'diag-telegram': 5,
-    'diag-timeout': 5,
-    'diag-nogeo': 5,
-    'diag-gps-city': 5,
-    'manual-open': 5,
-    'manual-set': 5,
-    'manual-ip': 5,
-    'manual-gps': 5,
-    'manual-switch': 5,
-    'manual-ask': 5,
-    'manual-ask-denied': 5,
-    'manual-ask-gps': 5,
-    'manual-ask-again': 5,
-    'manual-nogeo': 5,
-    'manual-none': 5,
-    'manual-weather': 5,
-    'manual-osaka': 5,
-    'manual-hokkaido': 5,
-    'manual-empty': 5,
-    'manual-hold': 5,
-    'manual-us': 5,
-    'manual-topic': 5,
-    'manual-cameras': 5,
-    'manual-tg': 5,
     'haptic-tg': 3,
     quakes: 2,
     'quake-mag': 1,
@@ -359,12 +308,6 @@ const ready = async () => {
         $('#lang').dispatchEvent(new Event('change'));
         await wait(() => titles()[0] === 'Cuatro medios sobre tipos');
     }
-    if (scenario === 'end-mark') {
-        sawEnd = await wait(() => $('#feed p')?.textContent === 'YESTERDAY', 3000, '');
-        $('#topic').value = 'status';
-        $('#topic').dispatchEvent(new Event('change'));
-        await wait(() => articles().length >= 5 && !$('#feed p'));
-    }
     if (scenario === 'yesterday-stale') {
         await wait(() => $('#feed p')?.textContent === 'YESTERDAY');
         $('#topic').value = 'tech';
@@ -430,19 +373,14 @@ const ready = async () => {
         await wait(() => $('#status')?.textContent === 'No news');
     }
     if (scenario === 'weather-city') {
-        await wait(() => $('#diag-place').textContent.includes('Shibuya'));
+        await wait(() => getPlace().city === 'Shibuya');
     }
     if (scenario === 'weather-tg') await sleep(180);
-    if (scenario === 'status-leave') {
-        $('#topic').value = 'finance';
-        $('#topic').dispatchEvent(new Event('change'));
-        await wait(() => $('#diag').hidden && articles().length >= 3);
-    }
     if (scenario === 'watch-stop') {
         await wait(() => !$('#status') || $('#status').textContent !== 'Loading…');
-        $('#topic').value = 'status';
+        $('#topic').value = 'finance';
         $('#topic').dispatchEvent(new Event('change'));
-        await wait(() => !$('#diag').hidden && $('#diag-github').textContent !== '—');
+        await wait(() => articles().length >= 3);
         await sleep(450);
     }
     if (scenario === 'haptic-tg') {
@@ -453,113 +391,6 @@ const ready = async () => {
             && titles()[0] === 'Cuatro medios sobre tipos');
     }
     if ((scenario.startsWith('live') && !scenario.startsWith('live-tg')) || scenario === 'cams-cache') await wait(() => !$('#chrome').hidden);
-    if (scenario.startsWith('manual')) {
-        await wait(() => !$('#diag').hidden && $('#diag-github').textContent !== '—');
-        if (scenario === 'manual-open') {
-            await wait(() => prefVal() === '13');
-        }
-        if (scenario === 'manual-set' || scenario === 'manual-weather' || scenario === 'manual-us') {
-            pickPref('Tokyo');
-            await wait(() => placeText().includes('Manual') && placeText().includes('Tokyo'));
-        }
-        if (scenario === 'manual-ip') {
-            await wait(() => placeText().includes('IP'));
-            pickPref('Tokyo');
-            await wait(() => placeText().includes('Manual') && placeText().includes('Tokyo'));
-        }
-        if (scenario === 'manual-gps' || scenario === 'manual-ask-gps') {
-            await wait(() => placeText().includes('Browser') && placeText().includes('Tokyo'));
-            pickPref('Osaka');
-            await wait(() => placeText().includes('Manual') && placeText().includes('Osaka'));
-        }
-        if (scenario === 'manual-switch') {
-            pickPref('Tokyo');
-            await wait(() => placeText().includes('Tokyo') && placeText().includes('Manual'));
-            pickPref('Hokkaido');
-            await wait(() => placeText().includes('Hokkaido') && placeText().includes('Manual'));
-        }
-        if (scenario === 'manual-ask') {
-            await wait(() => placeText().includes('IP') && placeText().includes('Tokyo'));
-            pickPref('Osaka');
-            await wait(() => placeText().includes('Manual'));
-            $('#diag-ask').click();
-            await wait(() => placeText().includes('IP') && placeText().includes('Tokyo') && !placeText().includes('Manual'));
-        }
-        if (scenario === 'manual-ask-denied') {
-            await wait(() => $('#diag-geo').textContent === 'rejected' && placeText().includes('IP'));
-            pickPref('Osaka');
-            await wait(() => placeText().includes('Manual') && $('#diag-geo').textContent === 'approved');
-            $('#diag-ask').click();
-            await wait(() => $('#diag-geo').textContent === 'rejected' && placeText().includes('IP') && !placeText().includes('Manual'));
-        }
-        if (scenario === 'manual-ask-gps') {
-            $('#diag-ask').click();
-            await wait(() => placeText().includes('Browser') && placeText().includes('Tokyo') && !placeText().includes('Manual'));
-        }
-        if (scenario === 'manual-ask-again') {
-            await wait(() => $('#diag-geo').textContent === 'rejected');
-            pickPref('Osaka');
-            await wait(() => placeText().includes('Manual'));
-            $('#diag-ask').click();
-            await wait(() => placeText().includes('IP') && $('#diag-geo').textContent === 'rejected');
-            $('#diag-ask').click();
-            await wait(() => placeText().includes('Browser') && $('#diag-geo').textContent === 'approved');
-        }
-        if (scenario === 'manual-nogeo') {
-            await wait(() => placeText().includes('IP'));
-            pickPref('Tokyo');
-            await wait(() => placeText().includes('Manual'));
-        }
-        if (scenario === 'manual-none') {
-            pickPref('Tokyo');
-            await wait(() => placeText().includes('Manual') && placeText().includes('Tokyo'));
-        }
-        if (scenario === 'manual-osaka' || scenario === 'manual-hold' || scenario === 'manual-topic' || scenario === 'manual-tg') {
-            if (scenario === 'manual-tg') await wait(() => placeText().includes('Telegram'));
-            pickPref('Osaka');
-            await wait(() => placeText().includes('Manual') && placeText().includes('Osaka'));
-        }
-        if (scenario === 'manual-hokkaido' || scenario === 'manual-cameras') {
-            pickPref('Hokkaido');
-            await wait(() => placeText().includes('Manual') && placeText().includes('Hokkaido'));
-        }
-        if (scenario === 'manual-empty') {
-            pickPref('Kyoto');
-            await wait(() => placeText().includes('Manual') && placeText().includes('Kyoto'));
-        }
-        const toJapan = ['manual-weather', 'manual-osaka', 'manual-hokkaido', 'manual-empty', 'manual-hold', 'manual-us', 'manual-tg', 'manual-cameras'];
-        if (toJapan.includes(scenario)) {
-            goJapan();
-            await wait(() => $('#diag').hidden);
-        }
-        if (scenario === 'manual-weather' || scenario === 'manual-us') {
-            await wait(() => titles().some(t => t.includes('Heavy rain')));
-        }
-        if (scenario === 'manual-osaka' || scenario === 'manual-hold' || scenario === 'manual-tg') {
-            await wait(() => titles().some(t => t.includes('Storm')));
-        }
-        if (scenario === 'manual-hokkaido') {
-            await wait(() => articles().length >= 2 && sources().every(s => s.includes('Hokkaido')));
-        }
-        if (scenario === 'manual-empty') {
-            await wait(() => $('#status')?.textContent === 'No news');
-        }
-        if (scenario === 'manual-hold') await sleep(200);
-        if (scenario === 'manual-topic') {
-            $('#topic').value = 'finance';
-            $('#topic').dispatchEvent(new Event('change'));
-            await wait(() => titles()[0] === 'Four outlets on rates');
-            goJapan();
-            await wait(() => titles().some(t => t.includes('Storm')));
-        }
-        if (scenario === 'manual-cameras') {
-            await wait(() => !$('#chrome').hidden);
-            $('#MainButton').click();
-            await wait(() => !$('#live').hidden);
-            $('#SecondaryButton').click();
-            await wait(() => $('#MainButton').textContent === 'NEXT' && $('#liveFrame').dataset.vid);
-        }
-    }
     if (scenario === 'live-tg') {
         await wait(() => globalThis.Telegram.WebApp.MainButton.isVisible, 3000, 'native main');
         await walkLiveChrome(nativeChromeApi, 'tg');
@@ -624,34 +455,6 @@ const ready = async () => {
     }
     if (scenario === 'live-web') await walkLiveChrome(htmlChromeApi, 'web');
     if (scenario === 'live-yt') await wait(() => $('#liveFrame')?.dataset.vid);
-    if (scenario.startsWith('diag')) {
-        await wait(() => $('#diag-github').textContent !== '—');
-        if (scenario === 'diag') await wait(() => $('#diag-place').textContent.includes('Tokyo'));
-        if (scenario === 'diag-gps') {
-            await wait(() => $('#diag-place').textContent.includes('Browser') && $('#diag-place').textContent.includes('Tokyo') && $('#diag-ip').textContent === '198.51.100.8');
-        }
-        if (scenario === 'diag-ip-gps') {
-            await wait(() => $('#diag-place').textContent.includes('Browser') && $('#diag-place').textContent.includes('Osaka'));
-        }
-        if (scenario === 'diag-denied') await wait(() => $('#diag-geo').textContent === 'rejected');
-        if (scenario === 'diag-ask') {
-            await wait(() => $('#diag-geo').textContent === 'rejected');
-            $('#diag-ask').click();
-            await wait(() => $('#diag-geo').textContent === 'approved');
-        }
-        if (scenario === 'diag-github' || scenario === 'diag-403') {
-            await wait(() => $('#diag-github').textContent.includes('rate limit'));
-        }
-        if (scenario === 'diag-coords') {
-            await wait(() => $('#diag-place').textContent.includes('35.680'));
-        }
-        if (scenario === 'diag-telegram') {
-            await wait(() => $('#diag-place').textContent.includes('Telegram'));
-        }
-        if (scenario === 'diag-gps-city') {
-            await wait(() => $('#diag-place').textContent.includes('Browser') && $('#diag-place').textContent.includes('Tokyo'));
-        }
-    }
     const openLive = ['live-open', 'live-en', 'live-back', 'live-cameras', 'live-next', 'live-cams-news', 'live-reopen', 'cams-cache'];
     if (openLive.includes(scenario)) {
         $('#MainButton').click();
@@ -703,9 +506,8 @@ const run = () => {
         ok($('#topic').value === 'japan', 'default japan');
         return;
     }
-    if (scenario === 'empty' || scenario === 'status-empty' || scenario === 'feed-down') {
+    if (scenario === 'empty' || scenario === 'feed-down') {
         ok($('#status')?.textContent === 'No news', 'No news');
-        if (scenario === 'status-empty') ok(!$('#diag').hidden, 'diag on');
         return;
     }
     if (scenario === 'feed') {
@@ -718,7 +520,6 @@ const run = () => {
         ok(titles()[0] === 'Four outlets on rates', 'title');
         ok(articles().every(a => $('.sources', a).textContent.includes(' · ')), 'sources ·');
         ok(articles().every(a => !a.getAttribute('onclick')), 'no onclick');
-        ok($('#diag').hidden, 'diag hidden');
         ok($('#chrome').hidden, 'chrome hidden');
         ok($('#live').hidden, 'live hidden');
         return;
@@ -781,23 +582,6 @@ const run = () => {
     if (scenario === 'lang-keep') {
         ok($('#lang').value === 'jp', 'saved beats system');
         ok(titles().includes('国会が法案を可決'), 'jp news');
-        return;
-    }
-    if (scenario === 'status-ok') {
-        ok(titles().join() === 'Tech digest,Finance digest,Gaming digest,Japan digest,Translated editions', '5 jobs');
-        ok(classes().every(c => c === 'ok'), 'all ok');
-        ok(sources()[0].includes('45s'), '45s');
-        ok(sources()[1].includes('3m') && !sources()[1].includes('s'), '3m');
-        ok(sources()[2].includes('1m 30s'), '1m 30s');
-        ok(articles().every(a => a.getAttribute('onclick')), 'job urls');
-        ok(sources().every(s => /\d/.test(s)), 'stamp');
-        return;
-    }
-    if (scenario === 'status-running') {
-        ok(articles().length === 5, '5 jobs');
-        ok(classes().every(c => c === 'running'), 'all running');
-        ok(articles().every(a => href(a).includes('/actions/runs/1')), 'run url');
-        ok(sources().every(s => /\d/.test(s)), 'run stamp');
         return;
     }
     if (scenario === 'feed-count') {
@@ -1120,13 +904,6 @@ const run = () => {
         ok(JSON.parse(localStorage.getItem('nb')).l === 'es', 'saved lang');
         return;
     }
-    if (scenario === 'end-mark') {
-        ok(sawEnd, 'end on news');
-        ok($('#topic').value === 'status', 'status');
-        ok(!$('#feed p'), 'no end on status');
-        ok(articles().length === 5, '5 jobs');
-        return;
-    }
     if (scenario === 'yesterday') {
         ok(articles().length === 2, '1 today + 1 yesterday');
         ok(titles()[0] === 'HEAD rates', 'today from head');
@@ -1139,129 +916,6 @@ const run = () => {
         ok(titles()[0] === 'Foundry wins contract', 'tech feed');
         ok(!titles().some(t => t === 'Yesterday rates'), 'late yesterday dropped');
         ok(!titles().some(t => t.includes('Four outlets')), 'finance gone');
-        return;
-    }
-    if (scenario.startsWith('manual')) {
-        if (scenario === 'manual-open') {
-            ok(!$('#diag-pref').hidden, 'list shown');
-            ok(!$('#diag-manual'), 'no extra button');
-            ok($('#diag-pref').getBoundingClientRect().top >= $('#diag-ask').getBoundingClientRect().bottom - 1, 'pref below ask');
-            ok(prefOpts().length === 47, '47 prefectures');
-            ok(prefOpts().map(o => o.value).join() === [...Array(47)].map((_, i) => String(i + 1).padStart(2, '0')).join(), 'iso 01-47');
-            ok(prefOpts().some(o => o.textContent === 'Tokyo'), 'Tokyo');
-            ok(prefOpts().some(o => o.textContent === 'Osaka'), 'Osaka');
-            ok(prefOpts().some(o => o.textContent === 'Hokkaido'), 'Hokkaido');
-            ok(prefOpts().some(o => o.textContent === 'Okinawa'), 'Okinawa');
-            ok(prefOpts().some(o => o.textContent === 'Kyoto'), 'Kyoto');
-            ok(prefVal() === '13', 'select follows IP Tokyo');
-            ok(placeText().includes('IP'), 'still IP');
-            ok(!placeText().includes('Manual'), 'not manual');
-            return;
-        }
-        if (scenario === 'manual-set') {
-            ok(placeText().includes('Tokyo') && placeText().includes('Japan') && placeText().includes('Manual'), 'tokyo manual');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-            ok($('#diag-geo').className === 'ok', 'approved color');
-            ok($('#diag-ip').textContent === '203.0.113.10', 'ip kept');
-            ok(!placeText().includes('35.68'), 'named not coords');
-            ok(prefVal() === '13', 'select Tokyo');
-            return;
-        }
-        if (scenario === 'manual-ip') {
-            ok(placeText().includes('Tokyo') && placeText().includes('Manual'), 'manual tokyo');
-            ok(!placeText().includes('Dallas'), 'dallas gone');
-            ok($('#diag-ip').textContent === '198.51.100.8', 'us ip kept');
-            ok(prefVal() === '13', 'select Tokyo');
-            return;
-        }
-        if (scenario === 'manual-gps') {
-            ok(placeText().includes('Osaka') && placeText().includes('Manual'), 'manual osaka');
-            ok(!placeText().includes('Browser'), 'gps lost');
-            ok(!placeText().includes('Tokyo'), 'tokyo lost');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-            ok(prefVal() === '27', 'select Osaka');
-            return;
-        }
-        if (scenario === 'manual-switch') {
-            ok(placeText().includes('Hokkaido') && placeText().includes('Manual'), 'hokkaido');
-            ok(!placeText().includes('Tokyo'), 'tokyo replaced');
-            ok(prefVal() === '01', 'select Hokkaido');
-            return;
-        }
-        if (scenario === 'manual-ask') {
-            ok(placeText().includes('IP') && placeText().includes('Tokyo'), 'restored ip');
-            ok(!placeText().includes('Manual'), 'unpinned');
-            ok(!placeText().includes('Osaka'), 'osaka gone');
-            ok($('#diag-geo').textContent === 'unknown', 'geo restored');
-            ok(prefVal() === '13', 'select back to IP Tokyo');
-            return;
-        }
-        if (scenario === 'manual-ask-denied') {
-            ok($('#diag-geo').textContent === 'rejected', 'still denied');
-            ok(placeText().includes('IP') && placeText().includes('Tokyo'), 'ip previous');
-            ok(!placeText().includes('Manual') && !placeText().includes('Osaka'), 'manual cleared');
-            ok(prefVal() === '13', 'select back to IP Tokyo');
-            return;
-        }
-        if (scenario === 'manual-ask-gps') {
-            ok(placeText().includes('Browser') && placeText().includes('Tokyo'), 'restored gps');
-            ok(!placeText().includes('Manual') && !placeText().includes('Osaka'), 'manual cleared');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-            ok(prefVal() === '13', 'select back to GPS Tokyo');
-            return;
-        }
-        if (scenario === 'manual-ask-again') {
-            ok(placeText().includes('Browser') && placeText().includes('Tokyo'), 'second ask gps');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-            ok(!placeText().includes('Manual'), 'not manual');
-            ok(prefVal() === '13', 'select GPS Tokyo');
-            return;
-        }
-        if (scenario === 'manual-nogeo') {
-            ok(placeText().includes('Manual') && placeText().includes('Tokyo'), 'manual without geo api');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-            return;
-        }
-        if (scenario === 'manual-none') {
-            ok(placeText().includes('Manual') && placeText().includes('Tokyo'), 'manual without ip');
-            ok($('#diag-ip').textContent === '—', 'no ip');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-            return;
-        }
-        if (scenario === 'manual-weather' || scenario === 'manual-us') {
-            ok(titles()[0].includes('Heavy rain'), 'tokyo rain');
-            ok(sources()[0].includes('Tokyo'), 'tokyo source');
-            ok(href(articles()[0]).includes('area_code=130000'), 'tokyo office');
-            ok(!titles().some(t => t.includes('Storm') && sources()[titles().indexOf(t)]?.includes('Osaka')), 'not osaka');
-            return;
-        }
-        if (scenario === 'manual-osaka' || scenario === 'manual-hold' || scenario === 'manual-tg') {
-            ok(titles().some(t => t.includes('Storm')), 'osaka storm');
-            ok(sources().every(s => !s.includes('Tokyo') || !titles()[sources().indexOf(s)]?.includes('Weather')), 'no tokyo weather');
-            ok(sources().filter((_, i) => titles()[i].includes('Weather') || titles()[i].includes('Storm')).every(s => s.includes('Osaka')), 'osaka source');
-            ok(articles().filter((_, i) => titles()[i].includes('Storm')).every(a => href(a).includes('area_code=270000')), 'osaka office');
-            return;
-        }
-        if (scenario === 'manual-hokkaido') {
-            ok(articles().length === 2, '2 alerts');
-            ok(sources().every(s => s.includes('Hokkaido')), 'hokkaido');
-            return;
-        }
-        if (scenario === 'manual-empty') {
-            ok($('#status')?.textContent === 'No news', 'no kyoto alerts');
-            ok(!titles().some(t => t.includes('Weather')), 'no weather');
-            return;
-        }
-        if (scenario === 'manual-topic') {
-            ok(titles().some(t => t.includes('Storm')), 'still osaka');
-            ok(articles().filter((_, i) => titles()[i].includes('Storm')).every(a => href(a).includes('area_code=270000')), 'osaka office');
-            return;
-        }
-        if (scenario === 'manual-cameras') {
-            ok($('#liveFrame').dataset.vid === 'far', 'hokkaido camera');
-            return;
-        }
-        ok(false, 'unhandled manual');
         return;
     }
     if (scenario === 'yesterday-sha') {
@@ -1319,111 +973,10 @@ const run = () => {
         ok($('#feed p')?.nextElementSibling?.querySelector('h2')?.textContent === 'Tipos de ayer', 'second fetch');
         return;
     }
-    if (scenario === 'status-fail') {
-        const fail = articles().find(a => a.className === 'high');
-        ok(fail, 'one high');
-        ok($('h2', fail)?.textContent === 'Translated editions', 'fail job');
-        ok($('.sources', fail).textContent.includes('Compile translations'), 'step name');
-        ok(classes().filter(c => c === 'ok').length === 4, 'rest ok');
-        return;
-    }
-    if (scenario === 'status-mixed') {
-        ok(classes().join() === 'high,running,running,ok,ok', 'fail then running then ok');
-        ok(titles()[0] === 'Japan digest', 'fail first');
-        ok(sources()[0].includes('Compile translations'), 'step');
-        ok(articles().filter(a => a.className === 'running').every(a => /\d+m/.test($('.sources', a).textContent)), 'elapsed');
-        return;
-    }
-    if (scenario === 'status-leave') {
-        ok($('#topic').value === 'finance', 'left status');
-        ok($('#diag').hidden, 'diag off');
-        ok(titles()[0] === 'Four outlets on rates', 'finance feed');
-        return;
-    }
-    if (scenario === 'status-cache') {
-        ok(articles().length === 5, 'cached jobs');
-        ok(href(articles()[0]).includes('cached-job'), 'cached url');
-        return;
-    }
-    if (scenario === 'status-post') {
-        const fail = articles().find(a => a.className === 'high');
-        ok($('.sources', fail).textContent.includes('Compile translations'), 'real step');
-        ok(!$('.sources', fail).textContent.includes('Complete job'), 'skip Complete');
-        ok(!$('.sources', fail).textContent.includes('Post Checkout'), 'skip Post');
-        return;
-    }
     if (scenario === 'watch-stop') {
-        ok(!$('#diag').hidden, 'status');
-        ok(!$('#diag-place').textContent.includes('Browser'), 'watch cleared');
-        ok($('#diag-place').textContent.includes('IP'), 'ip only');
-        return;
-    }
-    if (scenario.startsWith('diag')) {
-        ok(!$('#diag').hidden, 'diag visible');
-        ok($('#diag-cf').textContent.includes('ok'), 'cf ok');
-        ok($('#diag-jma').textContent.includes('down'), 'jma down');
-        if (scenario === 'diag-github' || scenario === 'diag-403') {
-            ok($('#diag-github').textContent.includes('rate limit'), scenario === 'diag-403' ? 'github 403' : 'github 429');
-            ok($('#diag-github').className === 'medium', 'rate color');
-        } else ok($('#diag-github').textContent.includes('ok'), 'github 200');
-        if (scenario === 'diag') {
-            ok($('#diag-ip').textContent === '203.0.113.10', 'ip');
-            ok($('#diag-place').textContent.includes('IP') && $('#diag-place').textContent.includes('Tokyo'), 'place IP');
-            ok($('#diag-geo').textContent === 'unknown', 'unknown');
-        }
-        if (scenario === 'diag-gps') {
-            ok($('#diag-place').textContent.includes('Tokyo') && $('#diag-place').textContent.includes('Browser'), 'gps place');
-            ok(!$('#diag-place').textContent.includes('35.680'), 'no coords');
-            ok($('#diag-ip').textContent === '198.51.100.8', 'late ip kept');
-            ok(!$('#diag-place').textContent.includes('Dallas'), 'late ip did not replace gps');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-            ok($('#diag-geo').className === 'ok', 'approved color');
-        }
-        if (scenario === 'diag-ip-gps') {
-            ok($('#diag-place').textContent.includes('Osaka') && $('#diag-place').textContent.includes('Browser'), 'late gps place');
-            ok($('#diag-ip').textContent === '203.0.113.10', 'early ip kept');
-            ok(!$('#diag-place').textContent.includes('Tokyo'), 'gps replaced ip location');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-        }
-        if (scenario === 'diag-none') {
-            ok($('#diag-place').textContent === '—', 'no place');
-            ok($('#diag-ip').textContent === '—', 'no ip');
-            ok($('#diag-geo').textContent === 'unknown', 'unknown');
-        }
-        if (scenario === 'diag-denied') {
-            ok($('#diag-geo').textContent === 'rejected', 'rejected');
-            ok($('#diag-geo').className === 'high', 'rejected color');
-        }
-        if (scenario === 'diag-ask') {
-            ok($('#diag-geo').textContent === 'approved', 'ask grants');
-            ok($('#diag-place').textContent.includes('Browser'), 'gps after ask');
-        }
-        if (scenario === 'diag-coords') {
-            ok($('#diag-place').textContent.includes('35.680') && $('#diag-place').textContent.includes('139.760'), 'coords');
-            ok($('#diag-place').textContent.includes('Browser'), 'browser');
-        }
-        if (scenario === 'diag-telegram') {
-            ok($('#diag-place').textContent.includes('Telegram'), 'telegram');
-            ok($('#diag-geo').textContent === 'approved', 'granted');
-        }
-        if (scenario === 'diag-gps-city') {
-            ok($('#diag-place').textContent.includes('Tokyo') && $('#diag-place').textContent.includes('Browser'), 'ip city after gps');
-            ok($('#diag-place').textContent.includes('Japan'), 'ip country after gps');
-            ok($('#diag-ip').textContent === '203.0.113.10', 'ip kept');
-            ok($('#diag-geo').textContent === 'approved', 'approved');
-        }
-        if (scenario === 'diag-timeout' || scenario === 'diag-nogeo') {
-            ok($('#diag-geo').textContent === 'unknown', 'not rejected');
-            ok($('#diag-place').textContent.includes('IP'), 'ip place');
-        }
-        ok($('#diag-cf').className === 'ok', 'cf color');
-        if (scenario !== 'diag-github' && scenario !== 'diag-403') ok($('#diag-github').className === 'ok', 'github color');
-        ok($('#diag-jma').className === 'high', 'jma color');
-        ok($('#diag-ip').title === $('#diag-ip').textContent || $('#diag-ip').textContent === '—', 'ip title');
-        ok($('#diag-ask').textContent === 'REQUEST LOCATION', 'ask label');
-        ok(!$('#diag-manual'), 'no extra button');
-        ok(!$('#diag-pref').hidden, 'pref visible');
-        ok($('#diag-pref').getBoundingClientRect().top >= $('#diag-ask').getBoundingClientRect().bottom - 1, 'pref below ask');
+        ok($('#topic').value === 'finance', 'left japan');
+        ok(getPlace().source === 'IP', 'watch cleared');
+        ok(titles()[0] === 'Four outlets on rates', 'finance feed');
         return;
     }
     if (scenario === 'quakes') {
@@ -1700,8 +1253,8 @@ const run = () => {
         return;
     }
     if (scenario === 'weather-city') {
-        ok($('#diag-place').textContent.includes('Shibuya'), 'locality');
-        ok($('#diag-place').textContent.includes('Japan'), 'countryName');
+        ok(getPlace().city === 'Shibuya', 'locality');
+        ok(getPlace().country === 'Japan', 'countryName');
         return;
     }
     if (scenario === 'weather-tg') {

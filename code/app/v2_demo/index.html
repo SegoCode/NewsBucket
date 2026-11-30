@@ -482,7 +482,6 @@ h2 {
 }
 
 .recent .tag .dot,
-.steps li.running .st,
 #MainButton.ring::before,
 .badge i {
     animation: ping 1.4s ease-out infinite;
@@ -555,92 +554,6 @@ h2 {
     color: var(--hot);
     background: color-mix(in srgb, var(--hot) 12%, transparent);
 }
-
-/* status topic */
-
-.steps {
-    list-style: none;
-    margin-top: 8px;
-}
-
-.steps li {
-    position: relative;
-    display: flex;
-    gap: 12px;
-    padding: 7px 0;
-}
-
-.steps li:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    left: 6px;
-    top: 26px;
-    bottom: -9px;
-    width: 2px;
-    background: var(--line);
-}
-
-.st {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    margin-top: 3px;
-    border-radius: 50%;
-    color: var(--c);
-    background: currentColor;
-}
-
-.steps li.ok { --c: var(--ok); }
-.steps li.running { --c: var(--warm); }
-.steps li.fail { --c: var(--hot); }
-
-.steps h3 {
-    font-size: .95em;
-    font-weight: 600;
-}
-
-.steps small {
-    font: .7rem/1.4 var(--mono);
-    color: var(--hint);
-}
-
-.steps em {
-    font-style: normal;
-    color: var(--c);
-}
-
-.panel .ghost {
-    display: block;
-    width: 100%;
-    margin-top: 10px;
-    min-height: var(--tap);
-    padding: 0 12px;
-    border-radius: 10px;
-    background: var(--sub);
-    font-size: .82em;
-    font-weight: 600;
-    letter-spacing: .05em;
-    appearance: none;
-    -webkit-appearance: none;
-}
-
-.panel dl {
-    display: grid;
-    grid-template-columns: 7.5em 1fr;
-    gap: 8px 12px;
-    margin-top: 12px;
-    font-size: .85em;
-}
-
-.panel dt {
-    font: .7rem/1.7 var(--mono);
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: var(--hint);
-}
-
-.panel dd.ok { color: var(--ok); }
-.panel dd.medium { color: var(--warm); }
 
 /* divider + skeleton */
 
@@ -923,38 +836,29 @@ const second = $('SecondaryButton');
 const back = $('BackButton');
 const screens = [...live.querySelectorAll('.screen')];
 
-const TOPICS = ['status', 'finance', 'gaming', 'japan', 'tech'];
+const TOPICS = ['finance', 'gaming', 'japan', 'tech'];
 const LOCALE = { en: 'en-US', es: 'es-ES', jp: 'ja-JP' };
 const L = {
     en: {
-        topics: ['Status', 'Finance', 'Gaming', 'Japan', 'Tech'],
+        topics: ['Finance', 'Gaming', 'Japan', 'Tech'],
         yesterday: 'Yesterday', stories: 'stories', updated: 'updated', language: 'Language', sources: n => `${n} sources`,
         live: 'LIVE NEWS', cams: 'LIVE CAMERAS', back: 'BACK', next: 'NEXT', toEn: 'ENGLISH', toJp: 'JAPANESE', onAir: 'LIVE',
-        quake: 'Quake', weather: 'Weather alert', outage: 'Outage', markets: 'Markets', pipeline: 'Pipeline', diag: 'Diagnostics',
+        quake: 'Quake', weather: 'Weather alert', outage: 'Outage', markets: 'Markets',
         ago: m => m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`,
-        ask: 'REQUEST LOCATION', running: 'running', failed: 'failed at',
-        dl: ['Permission', 'Location', 'Address', 'GitHub', 'Cloudflare', 'JMA'],
-        dd: ['granted', 'Shibuya, Tokyo', '203.0.113.42', 'operational', 'operational', 'rate limited · 429'],
     },
     es: {
-        topics: ['Estado', 'Finanzas', 'Gaming', 'Japón', 'Tech'],
+        topics: ['Finanzas', 'Gaming', 'Japón', 'Tech'],
         yesterday: 'Ayer', stories: 'historias', updated: 'actualizado', language: 'Idioma', sources: n => `${n} fuentes`,
         live: 'EN DIRECTO', cams: 'CÁMARAS', back: 'VOLVER', next: 'SIGUIENTE', toEn: 'INGLÉS', toJp: 'JAPONÉS', onAir: 'EN VIVO',
-        quake: 'Sismo', weather: 'Alerta meteo', outage: 'Caída', markets: 'Mercados', pipeline: 'Pipeline', diag: 'Diagnóstico',
+        quake: 'Sismo', weather: 'Alerta meteo', outage: 'Caída', markets: 'Mercados',
         ago: m => m < 60 ? `hace ${m} min` : `hace ${Math.round(m / 60)} h`,
-        ask: 'SOLICITAR UBICACIÓN', running: 'en curso', failed: 'falló en',
-        dl: ['Permiso', 'Ubicación', 'Dirección', 'GitHub', 'Cloudflare', 'JMA'],
-        dd: ['concedido', 'Shibuya, Tokio', '203.0.113.42', 'operativo', 'operativo', 'limitado · 429'],
     },
     jp: {
-        topics: ['状態', '金融', 'ゲーム', '日本', 'テック'],
+        topics: ['金融', 'ゲーム', '日本', 'テック'],
         yesterday: '昨日', stories: '件', updated: '更新', language: '言語', sources: n => `${n}ソース`,
         live: 'ライブニュース', cams: 'ライブカメラ', back: '戻る', next: '次へ', toEn: 'ENGLISH', toJp: '日本語', onAir: 'LIVE',
-        quake: '地震', weather: '気象警報', outage: '障害', markets: 'マーケット', pipeline: 'パイプライン', diag: '診断',
+        quake: '地震', weather: '気象警報', outage: '障害', markets: 'マーケット',
         ago: m => m < 60 ? `${m}分前` : `${Math.round(m / 60)}時間前`,
-        ask: '位置情報をリクエスト', running: '実行中', failed: '失敗',
-        dl: ['許可', '現在地', 'アドレス', 'GitHub', 'Cloudflare', 'JMA'],
-        dd: ['許可済み', '東京都渋谷区', '203.0.113.42', '正常', '正常', '制限中 · 429'],
     },
 };
 
@@ -1004,15 +908,6 @@ const special = (topic, lang) => {
     return [];
 };
 
-const PIPE = [
-    ['Tech digest', 'ok', '08:41', '2m 13s'],
-    ['Finance digest', 'ok', '08:42', '1m 07s'],
-    ['Gaming digest', 'ok', '08:44', '2m 41s'],
-    ['Japan digest', 'running', '08:47', '1m 02s'],
-    ['Translated editions', 'fail', '08:31', '48s', 'Translate clusters'],
-];
-const DIAG_CLS = ['ok', '', '', 'ok', 'ok', 'medium'];
-
 const CHANNELS = {
     jp: [['NHK 総合', 205], ['TBS NEWS DIG', 350]],
     en: [['NHK WORLD-JAPAN', 190], ['ANN News · English', 20]],
@@ -1036,7 +931,6 @@ const heat = c => c >= 4 ? 'high' : c >= 3 ? 'medium' : 'low';
 const TIER = { high: 1, medium: 2, low: 3 };
 const pct = d => new Intl.NumberFormat(LOCALE[lang], { signDisplay: 'always', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(d) + '%';
 const jst = (d, seconds) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', ...(seconds && { second: '2-digit' }) }).format(d);
-const jstDay = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit' }).format(new Date());
 const updatedAt = () => jst(new Date(Date.now() - 23 * 60e3));
 
 const storyHtml = (it, i, old) => `
@@ -1073,38 +967,8 @@ const boardHtml = (b, i) => `
         <div class="byline"><span class="src">${b.src.join(' · ')}</span></div>
     </article>`;
 
-const statusHtml = () => {
-    const l = L[lang];
-    return `
-    <section class="panel" style="--i:0">
-        <div class="tag"><span class="dot"></span>${l.pipeline} · update-news.yml<span class="when">${l.ago(23)}</span></div>
-        <ol class="steps">${PIPE.map(([name, st, at, dur, step]) => `
-            <li class="${st}" data-url="https://github.com/SegoCode/NewsBucket/actions">
-                <span class="st"></span>
-                <div>
-                    <h3>${name}</h3>
-                    <small>${jstDay} ${at} · ${dur}${st === 'running' ? ` · <em>${l.running}</em>` : ''}${step ? ` · <em>${l.failed} ${esc(step)}</em>` : ''}</small>
-                </div>
-            </li>`).join('')}
-        </ol>
-    </section>
-    <section class="panel" style="--i:1">
-        <div class="tag">${l.diag}</div>
-        <button type="button" class="ghost">${l.ask}</button>
-        <select class="ghost" aria-label="Prefecture">
-            <option>東京都 · Tokyo</option><option>大阪府 · Osaka</option><option>北海道 · Hokkaido</option><option>鹿児島県 · Kagoshima</option>
-        </select>
-        <dl>${l.dl.map((k, i) => `<dt>${k}</dt><dd class="${DIAG_CLS[i]}">${l.dd[i]}</dd>`).join('')}</dl>
-    </section>`;
-};
-
 const paint = () => {
     const l = L[lang];
-    if (topic === 'status') {
-        feed.innerHTML = statusHtml();
-        stampEl.textContent = `${l.updated} ${updatedAt()} JST`;
-        return;
-    }
     const { today, yesterday } = DATA[topic][lang];
     let i = 0;
     let html = special(topic, lang).map(x => x.board ? boardHtml(x, i++) : alertHtml(x, i++)).join('');

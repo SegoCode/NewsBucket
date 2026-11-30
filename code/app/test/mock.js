@@ -1,5 +1,3 @@
-import { PREFECTURES } from '../place.js';
-
 const scenario = new URLSearchParams(location.search).get('s') || 'feed';
 
 const SCENES = {
@@ -45,22 +43,6 @@ const SCENES = {
     'lang-default': {},
     'lang-bad-nb': {},
     'lang-keep': { l: 'jp' },
-    'status-ok': { t: 'status', l: 'en' },
-    'status-running': { t: 'status', l: 'en' },
-    'status-fail': { t: 'status', l: 'en' },
-    'status-empty': { t: 'status', l: 'en' },
-    diag: { t: 'status', l: 'en' },
-    'diag-gps': { t: 'status', l: 'en' },
-    'diag-ip-gps': { t: 'status', l: 'en' },
-    'diag-none': { t: 'status', l: 'en' },
-    'diag-denied': { t: 'status', l: 'en' },
-    'diag-ask': { t: 'status', l: 'en' },
-    'diag-github': { t: 'status', l: 'en' },
-    'diag-403': { t: 'status', l: 'en' },
-    'diag-coords': { t: 'status', l: 'en' },
-    'diag-telegram': { t: 'status', l: 'en' },
-    'diag-timeout': { t: 'status', l: 'en' },
-    'diag-nogeo': { t: 'status', l: 'en' },
     quakes: { t: 'japan', l: 'en' },
     'quake-mag': { t: 'japan', l: 'en' },
     'quake-age': { t: 'japan', l: 'en' },
@@ -138,7 +120,6 @@ const SCENES = {
     'topic-switch': { t: 'finance', l: 'en' },
     'stale-load': { t: 'finance', l: 'en' },
     'lang-switch': { t: 'finance', l: 'en' },
-    'end-mark': { t: 'finance', l: 'en' },
     yesterday: { t: 'finance', l: 'en' },
     'yesterday-stale': { t: 'finance', l: 'en' },
     'yesterday-sha': { t: 'finance', l: 'en' },
@@ -154,14 +135,10 @@ const SCENES = {
     'quake-down': { t: 'japan', l: 'en' },
     'weather-hokkaido': { t: 'japan', l: 'en' },
     'weather-down': { t: 'japan', l: 'en' },
-    'status-mixed': { t: 'status', l: 'en' },
-    'status-leave': { t: 'status', l: 'en' },
-    'status-cache': { t: 'status', l: 'en' },
-    'status-post': { t: 'status', l: 'en' },
     'watch-stop': { t: 'japan', l: 'en' },
     'weather-c20': { t: 'japan', l: 'en' },
     'weather-html': { t: 'japan', l: 'en' },
-    'weather-city': { t: 'status', l: 'en' },
+    'weather-city': { t: 'finance', l: 'en' },
     'weather-tg': { t: 'japan', l: 'en' },
     'weather-level': { t: 'japan', l: 'en' },
     'weather-stale': { t: 'japan', l: 'en' },
@@ -170,55 +147,18 @@ const SCENES = {
     'weather-nolm': { t: 'japan', l: 'en' },
     'weather-no-c20': { t: 'japan', l: 'en' },
     'weather-panel': { t: 'japan', l: 'en' },
-    'diag-gps-city': { t: 'status', l: 'en' },
-    'manual-open': { t: 'status', l: 'en' },
-    'manual-set': { t: 'status', l: 'en' },
-    'manual-ip': { t: 'status', l: 'en' },
-    'manual-gps': { t: 'status', l: 'en' },
-    'manual-switch': { t: 'status', l: 'en' },
-    'manual-ask': { t: 'status', l: 'en' },
-    'manual-ask-denied': { t: 'status', l: 'en' },
-    'manual-ask-gps': { t: 'status', l: 'en' },
-    'manual-ask-again': { t: 'status', l: 'en' },
-    'manual-nogeo': { t: 'status', l: 'en' },
-    'manual-none': { t: 'status', l: 'en' },
-    'manual-weather': { t: 'status', l: 'en' },
-    'manual-osaka': { t: 'status', l: 'en' },
-    'manual-hokkaido': { t: 'status', l: 'en' },
-    'manual-empty': { t: 'status', l: 'en' },
-    'manual-hold': { t: 'status', l: 'en' },
-    'manual-us': { t: 'status', l: 'en' },
-    'manual-topic': { t: 'status', l: 'en' },
-    'manual-cameras': { t: 'status', l: 'en' },
-    'manual-tg': { t: 'status', l: 'en' },
 };
 
 const scene = SCENES[scenario] || SCENES.feed;
 const store = fn => { try { fn(localStorage); } catch {} };
 store(ls => {
     ls.setItem('nb', JSON.stringify(scene));
-    ls.removeItem('nb-actions');
     ls.removeItem('nb-cams');
     ls.removeItem('nb-outages');
     ls.removeItem('nb-spikes');
     ls.removeItem('nb-fx');
     ls.removeItem('nb-clusters');
     if (scenario === 'lang-bad-nb') ls.setItem('nb', '{');
-    if (scenario === 'status-cache') {
-        ls.setItem('nb-actions', JSON.stringify({
-            at: Date.now(),
-            run: { id: 9, status: 'completed', updated_at: '2026-08-17T10:00:00Z', html_url: 'https://example.com/cached-run' },
-            jobs: ['Cluster tech', 'Cluster finance', 'Cluster gaming', 'Cluster japan', 'Translate clusters'].map(name => ({
-                name,
-                status: 'completed',
-                conclusion: 'success',
-                started_at: '2026-08-17T10:00:00Z',
-                completed_at: '2026-08-17T10:00:45Z',
-                html_url: 'https://example.com/cached-job',
-                steps: [],
-            })),
-        }));
-    }
     if (scenario === 'cams-cache') {
         ls.setItem('nb-cams', JSON.stringify({
             at: Date.now(),
@@ -360,16 +300,6 @@ const LOCATION = {
     'weather-l4': { ip: 'tokyo', gps: 'tokyo' },
     'weather-l10': { ip: 'tokyo', gps: 'tokyo' },
     'weather-jp': { ip: 'tokyo', gps: 'tokyo' },
-    diag: { ip: 'tokyo' },
-    'diag-gps': { ip: 'us', ipDelay: 80, gps: 'tokyo', gpsDelay: 20 },
-    'diag-ip-gps': { ip: 'tokyo', gps: 'osaka', gpsDelay: 80 },
-    'diag-none': { ipFail: true },
-    'diag-denied': { ip: 'tokyo', denied: true },
-    'diag-ask': { ip: 'tokyo', gps: 'tokyo', denyOnce: true },
-    'status-ok': { ip: 'tokyo' },
-    'status-running': { ip: 'tokyo' },
-    'status-fail': { ip: 'tokyo' },
-    'status-empty': { ip: 'tokyo' },
     'japan-us': { ip: 'us' },
     quakes: { ip: 'us' },
     'quake-cod': { ip: 'us' },
@@ -378,12 +308,6 @@ const LOCATION = {
     'quake-down': { ip: 'us' },
     'weather-hokkaido': { ip: 'hokkaido', gps: 'hokkaido' },
     'weather-down': { ip: 'tokyo', gps: 'tokyo' },
-    'diag-github': { ip: 'tokyo' },
-    'diag-403': { ip: 'tokyo' },
-    'diag-coords': { ipFail: true, gps: 'tokyo' },
-    'diag-telegram': { ip: 'us' },
-    'diag-timeout': { ip: 'tokyo', timeout: true },
-    'diag-nogeo': { ip: 'tokyo' },
     'weather-c20': { ip: 'tokyo', gps: 'tokyo' },
     'weather-html': { ip: 'tokyo', gps: 'tokyo' },
     'weather-city': { ipFail: true, gps: 'tokyo' },
@@ -394,31 +318,7 @@ const LOCATION = {
     'weather-nolm': { ip: 'us', gps: 'tokyo' },
     'weather-no-c20': { ip: 'tokyo', gps: 'tokyo' },
     'weather-panel': { ip: 'tokyo', gps: 'tokyo' },
-    'diag-gps-city': { ip: 'tokyo', ipDelay: 80, gps: 'tokyo', gpsDelay: 20 },
     'watch-stop': { ip: 'tokyo', gps: 'tokyo', gpsDelay: 1500 },
-    'status-leave': { ip: 'tokyo' },
-    'status-cache': { ip: 'tokyo' },
-    'status-post': { ip: 'tokyo' },
-    'manual-open': { ip: 'tokyo' },
-    'manual-set': { ip: 'tokyo' },
-    'manual-ip': { ip: 'us' },
-    'manual-gps': { ip: 'us', ipDelay: 80, gps: 'tokyo', gpsDelay: 20 },
-    'manual-switch': { ip: 'tokyo' },
-    'manual-ask': { ip: 'tokyo' },
-    'manual-ask-denied': { ip: 'tokyo', denied: true },
-    'manual-ask-gps': { ip: 'us', ipDelay: 80, gps: 'tokyo', gpsDelay: 20 },
-    'manual-ask-again': { ip: 'tokyo', gps: 'tokyo', denyOnce: true },
-    'manual-nogeo': { ip: 'tokyo' },
-    'manual-none': { ipFail: true },
-    'manual-weather': { ip: 'us' },
-    'manual-osaka': { ip: 'us' },
-    'manual-hokkaido': { ip: 'us' },
-    'manual-empty': { ip: 'us' },
-    'manual-hold': { ip: 'tokyo', gps: 'tokyo', gpsDelay: 80 },
-    'manual-us': { ip: 'us' },
-    'manual-topic': { ip: 'us' },
-    'manual-cameras': { ip: 'us' },
-    'manual-tg': { ip: 'us' },
 }[scenario] || { ip: 'us' };
 
 const FOUR = ['a.com', 'b.com', 'c.com', 'd.com'];
@@ -505,66 +405,6 @@ const quakes = () => {
         { eid: '3', mag: '4.4', cod: '+35.0+139.0/', at: iso(10 * 60e3), ctt: '4', anm: '千葉', en_anm: 'Chiba' },
         { eid: '4', mag: '5.5', cod: '+38.0+142.0/', at: iso(2 * 864e5), ctt: '5', anm: '三陸沖', en_anm: 'Sanriku' },
     ];
-};
-
-const RUN = {
-    id: 1,
-    status: scenario === 'status-running' ? 'in_progress' : 'completed',
-    updated_at: '2026-08-17T10:00:00Z',
-    html_url: 'https://github.com/SegoCode/NewsBucket/actions/runs/1',
-};
-
-const START = Date.parse('2026-08-17T10:00:00.000Z');
-const job = (name, state, ms = 90e3) => {
-    const running = state === 'running';
-    const fail = state === 'fail';
-    return {
-        name,
-        status: running ? 'in_progress' : 'completed',
-        conclusion: { running: null, fail: 'failure', ok: 'success' }[state],
-        started_at: new Date(START).toISOString(),
-        completed_at: running ? null : new Date(START + ms).toISOString(),
-        html_url: 'https://github.com/SegoCode/NewsBucket/actions/runs/1/job/1',
-        steps: fail
-            ? [
-                { name: 'Set up job', conclusion: 'failure' },
-                { name: 'Compile translations', conclusion: 'failure' },
-            ]
-            : [],
-    };
-};
-
-const NAMES = ['Cluster tech', 'Cluster finance', 'Cluster gaming', 'Cluster japan', 'Translate clusters'];
-const TIMES = [45e3, 180e3, 90e3, 45e3, 180e3];
-const jobs = () => {
-    if (scenario === 'status-running') return { jobs: [] };
-    if (scenario === 'status-fail') {
-        return { jobs: NAMES.map(n => job(n, n === 'Translate clusters' ? 'fail' : 'ok')) };
-    }
-    if (scenario === 'status-post') {
-        const fail = job(NAMES[4], 'fail');
-        fail.steps = [
-            { name: 'Complete job', conclusion: 'failure' },
-            { name: 'Post Checkout', conclusion: 'failure' },
-            { name: 'Compile translations', conclusion: 'failure' },
-        ];
-        return { jobs: NAMES.slice(0, 4).map(n => job(n, 'ok')).concat(fail) };
-    }
-    if (scenario === 'status-mixed') {
-        const recent = name => {
-            const row = job(name, 'running');
-            row.started_at = new Date(Date.now() - 90e3).toISOString();
-            return row;
-        };
-        return { jobs: [
-            job(NAMES[0], 'ok'),
-            recent(NAMES[1]),
-            job(NAMES[2], 'ok'),
-            job(NAMES[3], 'fail'),
-            recent(NAMES[4]),
-        ] };
-    }
-    return { jobs: NAMES.map((n, i) => job(n, 'ok', TIMES[i])) };
 };
 
 const AREA = {
@@ -688,9 +528,6 @@ Object.defineProperty(navigator, 'geolocation', {
         },
     },
 });
-if (scenario === 'diag-nogeo' || scenario === 'manual-nogeo') {
-    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: undefined });
-}
 
 if (scenario.startsWith('live-tg') || scenario === 'live-web') {
     const tgButton = () => {
@@ -724,7 +561,7 @@ if (scenario.startsWith('live-tg') || scenario === 'live-web') {
     };
 }
 
-if (scenario === 'diag-telegram' || scenario === 'weather-tg' || scenario === 'haptic-tg' || scenario === 'weather-nolm' || scenario === 'manual-tg') {
+if (scenario === 'weather-tg' || scenario === 'haptic-tg' || scenario === 'weather-nolm') {
     const haptic = { impact: 0, selection: 0 };
     globalThis.Telegram = {
         WebApp: {
@@ -736,13 +573,9 @@ if (scenario === 'diag-telegram' || scenario === 'weather-tg' || scenario === 'h
             },
             ...(scenario === 'weather-nolm' ? {} : {
                 LocationManager: {
-                    isAccessGranted: scenario === 'diag-telegram' || scenario === 'manual-tg',
+                    isAccessGranted: false,
                     init(cb) { queueMicrotask(cb); },
-                    getLocation(cb) {
-                        cb(scenario === 'diag-telegram' || scenario === 'manual-tg'
-                            ? { latitude: 35.68, longitude: 139.76 }
-                            : null);
-                    },
+                    getLocation(cb) { cb(null); },
                 },
             }),
             ready() {},
@@ -829,15 +662,7 @@ const noJapanNews = ((scenario.startsWith('quake') || scenario.startsWith('weath
     || scenario === 'geo-refresh'
     || scenario.startsWith('live')
     || scenario === 'cams-cache'
-    || scenario === 'watch-stop'
-    || scenario === 'manual-weather'
-    || scenario === 'manual-osaka'
-    || scenario === 'manual-hokkaido'
-    || scenario === 'manual-empty'
-    || scenario === 'manual-hold'
-    || scenario === 'manual-us'
-    || scenario === 'manual-cameras'
-    || scenario === 'manual-tg';
+    || scenario === 'watch-stop';
 
 const commits = url => {
     const finance = url.includes('rss_finance_clusters');
@@ -924,13 +749,6 @@ globalThis.fetch = input => {
     if (url.includes('/commits?')) return commits(url);
     if (/rss_\w+_clusters_\w+\.json/.test(url)) return clusters(url);
 
-    if (url.includes('/workflows/update-news.yml/runs')) {
-        if (scenario === 'status-empty' || scenario === 'status-cache') return json({ workflow_runs: [] });
-        return json({ workflow_runs: [RUN] });
-    }
-    if (/\/actions\/runs\/\d+\/jobs/.test(url)) return json(jobs());
-
-    if (url.includes('cloudflare.com/cdn-cgi/trace')) return text('fl=1');
     if (url.includes('livecameras.json')) {
         if (scenario === 'cams-cache') return text('', 500);
         const cams = json({ spots: [
@@ -940,11 +758,6 @@ globalThis.fetch = input => {
             { lat: 35.68, lng: 139.76, video_id: 'dead', is_live: false },
         ] });
         return scenario === 'live-tg-slow' ? later(400, cams) : cams;
-    }
-    if (url.includes('prompts/cluster.md')) {
-        if (scenario === 'diag-github') return text('', 429);
-        if (scenario === 'diag-403') return text('', 403);
-        return text('# cluster', 200);
     }
     if (url.includes('ip.guide')) {
         if (LOCATION.ipFail) return Promise.reject(new Error('down'));
@@ -960,8 +773,6 @@ globalThis.fetch = input => {
         else if (lat > 35 && lat < 36) place = 'tokyo';
         else if (lat > 34 && lat < 35) place = 'osaka';
         if (scenario === 'weather-stale' && place === 'nagoya') return Promise.reject(new Error('down'));
-        if (scenario === 'diag-coords') return json({});
-        if (scenario === 'diag-gps-city') return Promise.reject(new Error('down'));
         if (scenario === 'weather-city') {
             return json({
                 countryCode: 'JP',
@@ -969,24 +780,6 @@ globalThis.fetch = input => {
                 principalSubdivisionCode: 'JP-13',
                 principalSubdivision: 'Tokyo',
                 locality: 'Shibuya',
-            });
-        }
-        let best;
-        let bestD = Infinity;
-        for (const p of PREFECTURES) {
-            const d = (p.lat - lat) ** 2 + (p.lon - lon) ** 2;
-            if (d < bestD) {
-                bestD = d;
-                best = p;
-            }
-        }
-        if (best && bestD < 0.08) {
-            return json({
-                countryCode: 'JP',
-                countryName: 'Japan',
-                principalSubdivisionCode: `JP-${best.iso}`,
-                principalSubdivision: best.name,
-                city: best.name,
             });
         }
         const response = json(GEO[place]);
@@ -999,7 +792,7 @@ globalThis.fetch = input => {
         return scenario === 'jma-wait' || scenario === 'jma-switch' ? later(350, body) : body;
     }
     if (url.includes('common/const/area.json')) {
-        if (scenario.startsWith('diag') || scenario === 'weather-down' || scenario === 'weather-down-jp') return Promise.reject(new Error('down'));
+        if (scenario === 'weather-down' || scenario === 'weather-down-jp') return Promise.reject(new Error('down'));
         if (scenario === 'weather-no-c20') return json({ offices: AREA.offices, class10s: AREA.class10s });
         const area = json(AREA);
         return scenario === 'jma-wait' || scenario === 'jma-switch' ? later(350, area) : area;

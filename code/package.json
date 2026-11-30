@@ -5,23 +5,11 @@
 	"packageManager": "pnpm@11.11.0",
 	"type": "module",
 	"scripts": {
-		"feeds": "node js/fetch-feeds.js",
-		"cluster": "node js/cluster-news.js",
-		"translate": "node js/translate-clusters.js",
-		"pipeline": "pnpm run feeds && pnpm run cluster && pnpm run translate",
-		"test": "node --test js/test/*.test.js",
-		"test:browser": "node miniapp/test/run-browser.js",
-		"test:all": "pnpm run test && pnpm run test:browser",
+		"test": "node app/test/run-browser.js",
+		"test:browser": "node app/test/run-browser.js",
 		"format": "biome format --write .",
 		"lint": "biome lint .",
 		"check": "biome check --write ."
-	},
-	"dependencies": {
-		"@toon-format/toon": "^2.3.0",
-		"html-to-text": "^9.0.5",
-		"jsonrepair": "^3.14.0",
-		"normalize-url": "^8.0.1",
-		"rss-parser": "^3.13.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.0",

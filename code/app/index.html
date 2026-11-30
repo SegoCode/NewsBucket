@@ -17,7 +17,6 @@
 <body>
     <div class="row">
         <select id="topic" aria-label="Topic">
-            <option value="status">Status</option>
             <option value="finance">Finance</option>
             <option value="gaming">Gaming</option>
             <option value="japan" selected>Japan</option>
@@ -32,25 +31,6 @@
     <main id="feed">
         <div id="status">Loading…</div>
     </main>
-    <section id="diag" hidden>
-        <hr>
-        <button type="button" id="diag-ask">REQUEST LOCATION</button>
-        <select id="diag-pref" aria-label="Prefecture"></select>
-        <dl>
-            <dt>Permission</dt>
-            <dd id="diag-geo">unknown</dd>
-            <dt>Location</dt>
-            <dd id="diag-place">—</dd>
-            <dt>Address</dt>
-            <dd id="diag-ip">—</dd>
-            <dt>GitHub</dt>
-            <dd id="diag-github">—</dd>
-            <dt>Cloudflare</dt>
-            <dd id="diag-cf">—</dd>
-            <dt>JMA</dt>
-            <dd id="diag-jma">—</dd>
-        </dl>
-    </section>
     <div id="live" hidden>
         <section class="live-player" aria-label="Live News"><div id="liveFrame"></div></section>
         <section class="live-player" aria-label="Second Live News"><div id="liveSecondFrame"></div></section>

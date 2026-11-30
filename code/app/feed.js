@@ -3,7 +3,7 @@ const COMMITS = 'https://api.github.com/repos/SegoCode/NewsBucket/commits';
 const CACHE_KEY = 'nb-clusters';
 const CACHE_MS = 3 * 60 * 60 * 1000;
 const clusterFile = (topic, lang) =>
-    `code/rss_output_cluster/rss_${topic}_clusters_${lang}.json`;
+    `code/rss_output/rss_${topic}_clusters_${lang}.json`;
 const clusterUrl = (topic, lang, ref = 'main') =>
     `${REPO}/${ref}/${clusterFile(topic, lang)}`;
 
@@ -123,7 +123,7 @@ export const articlesHtml = data => {
     const tier = c => {
         if (String(c).startsWith('quake')) return 0;
         if (c === 'high') return 1;
-        if (c === 'medium' || c === 'running') return 2;
+        if (c === 'medium') return 2;
         return 3;
     };
     const rank = count => {
