@@ -16,6 +16,7 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
     let audioOn = false;
     let playGen = 0;
     let holding = false;
+    let loadingCams = false;
     const playerVars = {
         autoplay: 1,
         controls: 0,
@@ -27,18 +28,13 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
         origin: window.location.origin,
     };
     const playLive = (player, videoId, volume) => {
-        player.setVolume(volume);
-        if (!telegram && player === livePlayer) player.unMute();
-        else player.mute();
         if (player.getVideoData?.()?.video_id === videoId) player.playVideo();
         else player.loadVideoById(videoId);
+        player.setVolume(volume);
+        if (player === livePlayer && (!telegram || audioOn)) player.unMute();
+        else player.mute();
     };
     const cuePlayers = () => {
-        if (telegram && audioOn) {
-            audioOn = false;
-            remountLive();
-            return;
-        }
         const [first, second] = mode === 'cameras'
             ? pairAt(camIds, camPage)
             : [liveEn ? LIVE_EN_ID : LIVE_ID, SECOND_LIVE_ID];
@@ -56,11 +52,14 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
             cuePlayers();
             return;
         }
+        if (livePlayerReady) livePlayer.stopVideo();
+        if (secondLivePlayerReady) secondLivePlayer.stopVideo();
         holding = true;
         busy(true);
     };
     const startLivePlayers = () => {
         holding = false;
+        busy(false);
         cuePlayers();
     };
     const initLivePlayers = () => {
@@ -73,7 +72,7 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
                     livePlayerReady = true;
                     event.target.setVolume(100);
                     if (live.hidden) event.target.mute();
-                    else if (!holding) cuePlayers();
+                    else if (!holding && !loadingCams) cuePlayers();
                 },
             },
         });
@@ -85,7 +84,7 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
                     secondLivePlayerReady = true;
                     event.target.setVolume(50);
                     if (live.hidden) event.target.mute();
-                    else if (!holding) cuePlayers();
+                    else if (!holding && !loadingCams) cuePlayers();
                 },
             },
         });
@@ -113,15 +112,19 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
             initLivePlayers();
             return;
         }
+        audioOn = true;
         if (holding) {
             holding = false;
-            busy(false);
-            cuePlayers();
-        } else if (!telegram || !audioOn) {
+            if (!loadingCams) {
+                busy(false);
+                cuePlayers();
+            }
+        } else if (!loadingCams) {
             cuePlayers();
         }
+        livePlayer.setVolume(100);
         livePlayer.unMute();
-        audioOn = true;
+        if (!loadingCams) livePlayer.playVideo();
     });
     const paintChrome = () => {
         const on = !live.hidden;
@@ -146,9 +149,11 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
     const setLive = on => {
         liveEn = false;
         playGen += 1;
+        loadingCams = false;
         if (!on) {
             mode = 'news';
             camPage = 0;
+            audioOn = false;
         }
         live.hidden = !on;
         initLivePlayers();
@@ -157,8 +162,7 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
         else {
             holding = false;
             busy(false);
-            if (telegram && audioOn) {
-                audioOn = false;
+            if (telegram && livePlayer) {
                 remountLive();
             } else {
                 if (livePlayerReady) livePlayer.stopVideo();
@@ -170,43 +174,48 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
     const setCameras = async () => {
         if (live.hidden) return;
         const gen = ++playGen;
-        if (mode === 'cameras') {
+        if (mode === 'cameras' || loadingCams) {
+            loadingCams = false;
             mode = 'news';
             camPage = 0;
-            if (telegram) {
-                paintChrome();
-                holdThenPlay();
-            } else {
-                startLivePlayers();
-                paintChrome();
-            }
+            paintChrome();
+            if (telegram && !audioOn) holdThenPlay();
+            else startLivePlayers();
             return;
         }
+        loadingCams = true;
         if (telegram) {
             mode = 'cameras';
             paintChrome();
-            holding = true;
-            busy(true);
+            if (!audioOn) {
+                holding = true;
+                busy(true);
+            } else {
+                holding = false;
+                busy(true);
+            }
         }
         const spots = await loadCameras();
         if (gen !== playGen || live.hidden) return;
+        loadingCams = false;
         const { lat, lon } = place?.() || {};
         camIds = nearest(spots, lat, lon, 10).map(s => s.video_id);
         camPage = 0;
-        if (!telegram) {
-            mode = 'cameras';
-            startLivePlayers();
+        if (!camIds.length) {
+            mode = 'news';
             paintChrome();
+            if (telegram && !audioOn) holdThenPlay();
+            else startLivePlayers();
             return;
         }
-        if (!holding) {
-            cuePlayers();
-            busy(false);
-        }
+        mode = 'cameras';
+        paintChrome();
+        if (!holding) startLivePlayers();
     };
     const nextCams = () => {
+        if (loadingCams || !camIds.length) return;
         camPage = nextPage(camIds.length, camPage);
-        startLivePlayers();
+        if (!holding) startLivePlayers();
     };
     const swapLang = () => {
         if (mode === 'cameras') {
@@ -214,12 +223,15 @@ export const createLive = ({ tg, live, topic, place, telegram = false }) => {
             return;
         }
         liveEn = !liveEn;
-        startLivePlayers();
         tg.MainButton.setText(liveEn ? 'JAPANESE' : 'ENGLISH');
+        if (!holding) startLivePlayers();
     };
     const syncLive = () => {
         if (topic.value === 'japan') tg.MainButton.show();
-        else tg.MainButton.hide();
+        else {
+            if (!live.hidden) setLive(false);
+            tg.MainButton.hide();
+        }
     };
     return { setLive, swapLang, syncLive, setCameras };
 };
