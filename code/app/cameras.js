@@ -42,7 +42,7 @@ export const loadCameras = () => {
             const hit = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
             if (hit?.spots && Date.now() - hit.at < CACHE_MS) return hit.spots;
         } catch {}
-        const res = await fetch(CAMERAS);
+        const res = await fetch(CAMERAS, { signal: AbortSignal.timeout(8000) });
         if (!res.ok) throw new Error(res.status);
         const spots = ((await res.json()).spots || []).map(s => ({
             lat: s.lat,
