@@ -40,9 +40,6 @@ pnpm run test
 
 `pnpm run test` (or `pnpm run test:browser`) launches the Playwright browser harness across all frontend scenes in `code/app/test/`.
 
-### Deploy on GitHub Pages
-
-The frontend lives in `code/app/`. Push changes to `main` and `.github/workflows/deploy-pages.yml` publishes `code/app/` to GitHub Pages.
 ---
 <p align="center"><a href="https://github.com/SegoCode/NewsBucket/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=SegoCode/NewsBucket" />
