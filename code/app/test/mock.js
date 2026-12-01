@@ -79,6 +79,7 @@ const SCENES = {
     'live-cameras': { t: 'japan', l: 'en' },
     'live-next': { t: 'japan', l: 'en' },
     'live-cams-news': { t: 'japan', l: 'en' },
+    'live-cams-down': { t: 'japan', l: 'en' },
     'live-reopen': { t: 'japan', l: 'en' },
     'live-tg': { t: 'japan', l: 'en' },
     'live-tg-cams': { t: 'japan', l: 'en' },
@@ -87,6 +88,7 @@ const SCENES = {
     'live-tg-slow': { t: 'japan', l: 'en' },
     'live-tg-back': { t: 'japan', l: 'en' },
     'live-tg-next': { t: 'japan', l: 'en' },
+    'live-tg-switch': { t: 'japan', l: 'en' },
     'live-web': { t: 'japan', l: 'en' },
     'cams-cache': { t: 'japan', l: 'en' },
     cameras: { t: 'finance', l: 'en' },
@@ -626,6 +628,7 @@ globalThis.YT = {
         unMute() { this.muted = false; this._paint(); }
         playVideo() { this.playing = true; this._paint(); }
         stopVideo() { this.playing = false; this._paint(); }
+        destroy() { this.el?.replaceChildren(); }
     },
 };
 
@@ -750,7 +753,7 @@ globalThis.fetch = input => {
     if (/rss_\w+_clusters_\w+\.json/.test(url)) return clusters(url);
 
     if (url.includes('livecameras.json')) {
-        if (scenario === 'cams-cache') return text('', 500);
+        if (scenario === 'cams-cache' || scenario === 'live-cams-down') return text('', 500);
         const cams = json({ spots: [
             { lat: 35.68, lng: 139.76, video_id: 'near1', is_live: true },
             { lat: 35.69, lng: 139.77, video_id: 'near2', is_live: true },
