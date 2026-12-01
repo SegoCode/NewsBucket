@@ -240,6 +240,7 @@ const COUNT = {
     'live-cameras': 0,
     'live-next': 0,
     'live-cams-news': 0,
+    'live-cams-down': 0,
     'live-reopen': 0,
     'live-tg': 0,
     'live-tg-cams': 0,
@@ -248,6 +249,7 @@ const COUNT = {
     'live-tg-slow': 0,
     'live-tg-back': 0,
     'live-tg-next': 0,
+    'live-tg-switch': 0,
     'live-web': 0,
     'cams-cache': 0,
     cameras: 3,
@@ -453,9 +455,24 @@ const ready = async () => {
         await wait(() => $('#liveFrame').dataset.vid === 'far');
         return;
     }
+    if (scenario === 'live-tg-switch') {
+        await openTgLive();
+        await tapLive();
+        await wait(() => $('#liveFrame').dataset.playing === '1' && $('#liveFrame').dataset.muted === '0');
+        globalThis.Telegram.WebApp.MainButton.click();
+        await wait(() => $('#liveFrame').dataset.vid === 'IimtbuqYIE8');
+        sawNewsFirst = $('#liveFrame').dataset.muted === '0' && $('#liveFrame').dataset.playing === '1' && $('#live > p').hidden;
+        globalThis.Telegram.WebApp.SecondaryButton.click();
+        await wait(() => $('#liveFrame').dataset.vid === 'near1' && $('#live > p').hidden);
+        sawNextNow = $('#liveFrame').dataset.muted === '0' && $('#liveFrame').dataset.playing === '1';
+        globalThis.Telegram.WebApp.SecondaryButton.click();
+        await wait(() => $('#liveFrame').dataset.vid === 'IimtbuqYIE8');
+        sawNoSplash = $('#live > p').hidden;
+        return;
+    }
     if (scenario === 'live-web') await walkLiveChrome(htmlChromeApi, 'web');
     if (scenario === 'live-yt') await wait(() => $('#liveFrame')?.dataset.vid);
-    const openLive = ['live-open', 'live-en', 'live-back', 'live-cameras', 'live-next', 'live-cams-news', 'live-reopen', 'cams-cache'];
+    const openLive = ['live-open', 'live-en', 'live-back', 'live-cameras', 'live-next', 'live-cams-news', 'live-cams-down', 'live-reopen', 'cams-cache'];
     if (openLive.includes(scenario)) {
         $('#MainButton').click();
         await wait(() => !$('#live').hidden);
@@ -464,6 +481,10 @@ const ready = async () => {
         $('#SecondaryButton').click();
         await wait(() => $('#MainButton').textContent === 'NEXT');
         await wait(() => $('#liveFrame').dataset.vid);
+    }
+    if (scenario === 'live-cams-down') {
+        $('#SecondaryButton').click();
+        await sleep(80);
     }
     if (scenario === 'live-next') {
         const first = $('#liveFrame').dataset.vid;
@@ -1387,6 +1408,7 @@ const run = () => {
         sameChrome(readNativeChrome(), CHROME.news, 'news');
         ok($('#liveFrame').dataset.vid === 'Anr15FA9OCI', 'jp news');
         ok($('#liveFrame').dataset.playing === '1', 'playing');
+        ok($('#liveFrame').dataset.muted === '0', 'unmuted after tap');
         return;
     }
     if (scenario === 'live-tg-early') {
@@ -1419,6 +1441,22 @@ const run = () => {
         ok($('#liveFrame').dataset.vid === 'far', 'page 2');
         ok($('#live > p').hidden, 'still no splash');
         sameChrome(readNativeChrome(), CHROME.cameras, 'cameras');
+        return;
+    }
+    if (scenario === 'live-tg-switch') {
+        ok(sawNewsFirst, 'lang swap keeps audio & playing');
+        ok(sawNextNow, 'cam switch keeps audio without tap');
+        ok(sawNoSplash, 'news switch no stuck splash');
+        sameChrome(readNativeChrome(), CHROME.newsEn, 'kept en news');
+        ok($('#liveFrame').dataset.vid === 'IimtbuqYIE8', 'en news vid');
+        ok($('#liveFrame').dataset.muted === '0' && $('#liveFrame').dataset.playing === '1', 'still unmuted & playing');
+        return;
+    }
+    if (scenario === 'live-cams-down') {
+        sameChrome(readHtmlChrome(), CHROME.news, 'fell back to news');
+        ok($('#live > p').hidden, 'splash cleared');
+        ok($('#liveFrame').dataset.vid === 'Anr15FA9OCI', 'news playing');
+        ok($('#liveFrame').dataset.muted === '0' && $('#liveFrame').dataset.playing === '1', 'audio kept');
         return;
     }
     if (scenario === 'live-web') {
