@@ -1,29 +1,62 @@
 [
   {
-    "title": "空気質モニターがRTX 5090の焦げたコネクタからの煙を検知し、火災を回避",
-    "summary": "グラフィックボードの電源ケーブルが溶け始めた際、デバイスが環境中の危険な粒子について警告を発しました。",
-    "source": [
-      "elchapuzasinformatico.com",
-      "tomshardware.com"
-    ],
-    "count": 2
+    "title": "Anthropic、次期AIモデルの学習を少なくとも6週間延期",
+    "summary": "Anthropicは安全性を強化するため学習を延期し、高度なAI開発に対する安全対策と制限を提案した。情報源と時刻（JST）：日本経済新聞、06:23（更新07:22）、https://www.nikkei.com/article/DGXZQOGN0102M0R01C26A2000000/；時事通信、09:59（更新16:24）、https://www.jiji.com/jc/article?k=2026120100282&g=int；Forbes JAPAN、10:00、https://forbesjapan.com/articles/detail/109096；NHK、10:56、https://news.web.nhk/newsweb/na/nd-20261201de84117；朝日新聞、18:27、https://www.asahi.com/articles/ASVD12VZ5VD1UHBI02NM.html。5・4・3媒体の各水準で3件の最低基準に達せず、確認できたのはそれぞれ1、2、2件だった。",
+    "source": ["nikkei.com", "jiji.com", "forbesjapan.com", "nhk.or.jp", "asahi.com"],
+    "count": 5
   },
   {
-    "title": "スペースX、イラン軍による米軍攻撃へのStarlink利用を否定",
-    "summary": "同社は、中東でのドローン攻撃において同社の衛星ネットワークが使用されたとする報道に対応しました。",
-    "source": [
-      "techcrunch.com",
-      "tomshardware.com"
-    ],
-    "count": 2
+    "title": "エヌビディア、AIチップの輸出管理を強化",
+    "summary": "エヌビディアは、米国外の新興クラウド事業者に対し、AIチップの所在地を追跡するツールの導入を求め、特に中国への横流しを防ぐためコンプライアンス監視を強化する。情報源と時刻（JST）：時事通信、06:05（更新09:07）、https://www.jiji.com/jc/article?k=2026120100116&g=int；テレビ朝日、07:46、https://news.tv-asahi.co.jp/news_international/articles/000551796.html；読売新聞、10:31、https://www.yomiuri.co.jp/economy/20261201-GYT1T00096/；日本テレビ、12:56、https://news.ntv.co.jp/category/international/c330813df42145d59c11bde6bf04d924。",
+    "source": ["jiji.com", "news.tv-asahi.co.jp", "yomiuri.co.jp", "news.ntv.co.jp"],
+    "count": 4
   },
   {
-    "title": "PC向け非公式移植版『ドンキーコング バナンサ』、NVIDIA DLSSフレームジェネレーションに対応",
-    "summary": "パソコンでのパフォーマンスを向上させるため、ゲームの適応版にフレーム生成技術が導入されました。",
-    "source": [
-      "elchapuzasinformatico.com",
-      "videocardz.com"
-    ],
-    "count": 2
+    "title": "Anthropic、ポスト量子暗号の理論上の攻撃経路を発見、現時点で脅威はなし",
+    "summary": "Anthropicの未公開モデルが、ポスト量子格子暗号で使われる数学問題をより速く解く方法を見つけた。ただし、この発見によって現行の暗号標準を攻撃することはできない。情報源と時刻（JST）：日本経済新聞、12:33、https://www.nikkei.com/article/DGXZQOSG0118K0R01C26A2000000/；Forbes JAPAN、15:45、https://forbesjapan.com/articles/detail/109142；NHK、15:55、https://news.web.nhk/newsweb/na/nd-20261201de84366；朝日新聞、17:00、https://www.asahi.com/articles/ASVD12D7RVD1UHBI014M.html。",
+    "source": ["nikkei.com", "forbesjapan.com", "nhk.or.jp", "asahi.com"],
+    "count": 4
+  },
+  {
+    "title": "NGK、半導体製造装置向け部品の生産能力拡大に2,065億円を投資",
+    "summary": "NGKは半導体製造装置向け部品の生産能力を約70％拡大し、日本とマレーシアに新工場を建設する。情報源と時刻（JST）：日本経済新聞、11:26（更新14:47）、https://www.nikkei.com/article/DGXZQOFD0116M0R01C26A2000000/；NHK、15:12、https://news.web.nhk/newsweb/na/nd-20261201de84367；朝日新聞、17:20、https://www.asahi.com/articles/ASVD12DJDVD1ULFA00ZM.html。",
+    "source": ["nikkei.com", "nhk.or.jp", "asahi.com"],
+    "count": 3
+  },
+  {
+    "title": "中国、高性能歩行ロボットの一部に輸出許可制を導入",
+    "summary": "中国は軍事転用の可能性を理由に、一部の高性能歩行ロボットおよび関連技術・部品・ソフトウェアを輸出許可制の対象とし、12月29日から施行する。情報源と時刻（JST）：時事通信、05:46（更新16:24）、https://www.jiji.com/jc/article?k=2026113001121&g=int；読売新聞、07:30、https://www.yomiuri.co.jp/economy/20261201-GYT1T00064/；NHK、19:44、https://news.web.nhk/newsweb/na/nd-20261201de84643。",
+    "source": ["jiji.com", "yomiuri.co.jp", "nhk.or.jp"],
+    "count": 3
+  },
+  {
+    "title": "[単一情報源] 経産省、データセンター建設に適した土地を事業者に提供へ",
+    "summary": "経産省は、旧工業用地や発電所に隣接する空間など、電力へのアクセスがある土地を事業者に提示し、データセンター建設を加速させる計画だ。確認した国内メディアの中での単一情報源：NHK、23:21 JST、https://news.web.nhk/newsweb/na/nd-20261201de84722。",
+    "source": ["nhk.or.jp"],
+    "count": 1
+  },
+  {
+    "title": "[単一情報源] 三菱電機のロボット、パズルキューブを0.081秒で解く",
+    "summary": "同ロボットはパズルキューブを0.081秒で解き、ギネス世界記録に認定された。三菱電機は、この制御技術をフィジカルAIロボットに応用する予定だ。確認した国内メディアの中での単一情報源：読売新聞、20:22 JST、https://www.yomiuri.co.jp/economy/20261201-GYT1T00303/。",
+    "source": ["yomiuri.co.jp"],
+    "count": 1
+  },
+  {
+    "title": "[単一情報源] クアルコム、日本にロボティクス研究センターを開設",
+    "summary": "同センターは日本企業と連携し、ロボティクスとフィジカルAIの応用を推進する。確認した国内メディアの中での単一情報源：日本経済新聞、18:47 JST、https://www.nikkei.com/article/DGXZQOUC0148H0R01C26A2000000/。",
+    "source": ["nikkei.com"],
+    "count": 1
+  },
+  {
+    "title": "[単一情報源] KDDI、ローソン店舗をAI処理拠点として活用を検討",
+    "summary": "KDDIは、データの管理と独立性を保つため、ローソンの店舗をAI処理拠点に転換することを検討している。確認した国内メディアの中での単一情報源：日本経済新聞、05:00 JST、https://www.nikkei.com/article/DGXZQOUC302840Q6A131C2000000/。",
+    "source": ["nikkei.com"],
+    "count": 1
+  },
+  {
+    "title": "[単一情報源] 産総研、ナメクジの粘液に着想を得た防雪フィルムを開発",
+    "summary": "研究チームはナメクジの粘液を模倣し、雪や氷を剥がれやすくするフィルムを開発した。2027年に量産技術の確立を目指す。確認した国内メディアの中での単一情報源：日本経済新聞、05:00 JST、https://www.nikkei.com/article/DGXZQOSG135OY0T11C26A1000000/。",
+    "source": ["nikkei.com"],
+    "count": 1
   }
 ]
