@@ -1,29 +1,12 @@
 [
-  {
-    "title": "Un monitor de calidad del aire detecta humo de un conector quemado de RTX 5090 y evita un incendio",
-    "summary": "El dispositivo alertó sobre partículas peligrosas en el ambiente cuando el cable de alimentación de la tarjeta gráfica comenzó a derretirse.",
-    "source": [
-      "elchapuzasinformatico.com",
-      "tomshardware.com"
-    ],
-    "count": 2
-  },
-  {
-    "title": "SpaceX niega que el ejército iraní haya utilizado Starlink para atacar fuerzas estadounidenses",
-    "summary": "La compañía respondió a los informes que señalaban el supuesto uso de su red satelital en ataques con drones en Oriente Medio.",
-    "source": [
-      "techcrunch.com",
-      "tomshardware.com"
-    ],
-    "count": 2
-  },
-  {
-    "title": "El port no oficial de Donkey Kong Bananza para PC incorpora soporte para NVIDIA DLSS Frame Generation",
-    "summary": "La adaptación del juego recibe esta tecnología de generación de fotogramas para mejorar su rendimiento en ordenadores.",
-    "source": [
-      "elchapuzasinformatico.com",
-      "videocardz.com"
-    ],
-    "count": 2
-  }
+  {"title":"Anthropic aplaza al menos seis semanas el entrenamiento de su próximo modelo de IA","summary":"Anthropic retrasó el entrenamiento para reforzar la seguridad y propuso salvaguardas y límites al desarrollo de IA avanzada. Fuentes y horas (JST): Nikkei, 06:23 (actualización 07:22), https://www.nikkei.com/article/DGXZQOGN0102M0R01C26A2000000/; Jiji, 09:59 (actualización 16:24), https://www.jiji.com/jc/article?k=2026120100282&g=int; Forbes JAPAN, 10:00, https://forbesjapan.com/articles/detail/109096; NHK, 10:56, https://news.web.nhk/newsweb/na/nd-20261201de84117; Asahi, 18:27, https://www.asahi.com/articles/ASVD12VZ5VD1UHBI02NM.html. No se alcanzó el mínimo de tres historias en los niveles de 5, 4 y 3 medios: se verificaron 1, 2 y 2, respectivamente.","source":["nikkei.com","jiji.com","forbesjapan.com","nhk.or.jp","asahi.com"],"count":5},
+  {"title":"Nvidia endurece los controles de exportación de sus chips de IA","summary":"Nvidia exigirá a proveedores emergentes de nube fuera de Estados Unidos herramientas para rastrear la ubicación de sus chips de IA y reforzará la supervisión de cumplimiento para prevenir desvíos, especialmente hacia China. Fuentes y horas (JST): Jiji, 06:05 (actualización 09:07), https://www.jiji.com/jc/article?k=2026120100116&g=int; TV Asahi, 07:46, https://news.tv-asahi.co.jp/news_international/articles/000551796.html; Yomiuri, 10:31, https://www.yomiuri.co.jp/economy/20261201-GYT1T00096/; NTV, 12:56, https://news.ntv.co.jp/category/international/c330813df42145d59c11bde6bf04d924.","source":["jiji.com","news.tv-asahi.co.jp","yomiuri.co.jp","news.ntv.co.jp"],"count":4},
+  {"title":"Anthropic detecta una vía teórica contra una modalidad de criptografía poscuántica, sin amenaza actual","summary":"Un modelo no publicado de Anthropic halló una forma de resolver más rápido un problema matemático usado en criptografía de retícula poscuántica; el hallazgo no permite atacar los estándares actuales. Fuentes y horas (JST): Nikkei, 12:33, https://www.nikkei.com/article/DGXZQOSG0118K0R01C26A2000000/; Forbes JAPAN, 15:45, https://forbesjapan.com/articles/detail/109142; NHK, 15:55, https://news.web.nhk/newsweb/na/nd-20261201de84366; Asahi, 17:00, https://www.asahi.com/articles/ASVD12D7RVD1UHBI014M.html.","source":["nikkei.com","forbesjapan.com","nhk.or.jp","asahi.com"],"count":4},
+  {"title":"NGK invertirá 206.500 millones de yenes para ampliar la producción de componentes para semiconductores","summary":"NGK ampliará cerca de un 70 % la capacidad de sus componentes para equipos de fabricación de semiconductores y construirá nuevas plantas en Japón y Malasia. Fuentes y horas (JST): Nikkei, 11:26 (actualización 14:47), https://www.nikkei.com/article/DGXZQOFD0116M0R01C26A2000000/; NHK, 15:12, https://news.web.nhk/newsweb/na/nd-20261201de84367; Asahi, 17:20, https://www.asahi.com/articles/ASVD12DJDVD1ULFA00ZM.html.","source":["nikkei.com","nhk.or.jp","asahi.com"],"count":3},
+  {"title":"China impondrá licencias a la exportación de ciertos robots caminantes de alto rendimiento","summary":"China someterá a licencias de exportación algunos robots caminantes de alto rendimiento y tecnologías, componentes y software asociados por su posible uso militar; la medida entrará en vigor el 29 de diciembre. Fuentes y horas (JST): Jiji, 05:46 (actualización 16:24), https://www.jiji.com/jc/article?k=2026113001121&g=int; Yomiuri, 07:30, https://www.yomiuri.co.jp/economy/20261201-GYT1T00064/; NHK, 19:44, https://news.web.nhk/newsweb/na/nd-20261201de84643.","source":["jiji.com","yomiuri.co.jp","nhk.or.jp"],"count":3},
+  {"title":"[Fuente única] El METI facilitará terrenos adecuados para construir centros de datos","summary":"El METI planea presentar a los operadores terrenos con acceso a electricidad, como antiguos solares industriales o espacios junto a centrales, para acelerar la construcción de centros de datos. Fuente única entre los medios nacionales revisados: NHK, 23:21 JST, https://news.web.nhk/newsweb/na/nd-20261201de84722.","source":["nhk.or.jp"],"count":1},
+  {"title":"[Fuente única] Un robot de Mitsubishi Electric resuelve un cubo de puzzle en 0,081 segundos","summary":"El robot obtuvo un récord Guinness al resolver el puzzle en 0,081 segundos; Mitsubishi Electric prevé aplicar la tecnología de control en robótica de IA física. Fuente única entre los medios nacionales revisados: Yomiuri, 20:22 JST, https://www.yomiuri.co.jp/economy/20261201-GYT1T00303/.","source":["yomiuri.co.jp"],"count":1},
+  {"title":"[Fuente única] Qualcomm activa en Japón un centro de investigación de robótica","summary":"El centro trabajará con empresas japonesas para impulsar la robótica y aplicaciones de IA física. Fuente única entre los medios nacionales revisados: Nikkei, 18:47 JST, https://www.nikkei.com/article/DGXZQOUC0148H0R01C26A2000000/.","source":["nikkei.com"],"count":1},
+  {"title":"[Fuente única] KDDI estudia usar locales de Lawson como centros de procesamiento de IA","summary":"KDDI contempla convertir establecimientos de Lawson en puntos de procesamiento de IA para mantener el control y la independencia sobre los datos. Fuente única entre los medios nacionales revisados: Nikkei, 05:00 JST, https://www.nikkei.com/article/DGXZQOUC302840Q6A131C2000000/.","source":["nikkei.com"],"count":1},
+  {"title":"[Fuente única] AIST desarrolla una película antinieve inspirada en las babosas","summary":"El equipo imitó la mucosidad de las babosas para crear una película que ayuda a desprender nieve y hielo; prevé establecer técnicas de producción en serie en 2027. Fuente única entre los medios nacionales revisados: Nikkei, 05:00 JST, https://www.nikkei.com/article/DGXZQOSG135OY0T11C26A1000000/.","source":["nikkei.com"],"count":1}
 ]
