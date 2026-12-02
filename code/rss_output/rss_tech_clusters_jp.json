@@ -1,62 +1,74 @@
 [
   {
-    "title": "Anthropic、次期AIモデルの学習を少なくとも6週間延期",
-    "summary": "Anthropicは安全性を強化するため学習を延期し、高度なAI開発に対する安全対策と制限を提案した。情報源と時刻（JST）：日本経済新聞、06:23（更新07:22）、https://www.nikkei.com/article/DGXZQOGN0102M0R01C26A2000000/；時事通信、09:59（更新16:24）、https://www.jiji.com/jc/article?k=2026120100282&g=int；Forbes JAPAN、10:00、https://forbesjapan.com/articles/detail/109096；NHK、10:56、https://news.web.nhk/newsweb/na/nd-20261201de84117；朝日新聞、18:27、https://www.asahi.com/articles/ASVD12VZ5VD1UHBI02NM.html。5・4・3媒体の各水準で3件の最低基準に達せず、確認できたのはそれぞれ1、2、2件だった。",
-    "source": ["nikkei.com", "jiji.com", "forbesjapan.com", "nhk.or.jp", "asahi.com"],
+    "title": "ジェンセン・フアン氏、Nvidiaの対中チップ問題で米議会に証言",
+    "summary": "12時間に及a非公開の証言で、フアン氏は国家安全保障を損なったことを否定し、議員らは半導体輸出の監督体制を問題視した。報道元はAP（12月1日、時刻不明: https://apnews.com/article/nvidia-jensen-huang-alice-huang-trump-congress-2bce623a6511e031b82aa4da7e511f7e）、NPR（12月1日、時刻不明: https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings）、Bloomberg（12月1日、時刻不明: https://www.bloomberg.com/news/articles/2026-12-01/trump-urges-congress-to-allow-huang-to-get-back-to-business）、CNN（更新 11:09 ET: https://us.cnn.com/2026/12/01/politics/live-news/jensen-huang-testimony-nvidia）、NBCニュース（05:00 ET、更新 08:37 ET: https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061）、CNBC（12月1日、時刻不明: https://www.cnbc.com/2026/12/01/jensen-huang-congress-nvidia-china.html）、TechCrunch（12月1日、時刻不明: https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/）、ニューヨーク・タイムズ（12月1日、時刻不明: https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html）、CBSニュース（更新 09:27 ET: https://www.cbsnews.com/news/nvidia-jensen-huang-alice-huang-congress-hearing）、POLITICO（12月1日、時刻不明: https://www.politico.com/live-updates/2026/12/01/congress/jensen-huang-nvidia-opening-remarks-01186021）。",
+    "source": ["apnews.com", "npr.org", "bloomberg.com", "cnn.com", "nbcnews.com", "cnbc.com", "techcrunch.com", "nytimes.com", "cbsnews.com", "politico.com"],
+    "count": 10
+  },
+  {
+    "title": "Amazon、初のオープンウェイトAIモデル「Ergo」を発表",
+    "summary": "AmazonはプログラミングとAIエージェント向けのErgoを、新サービスとAWSのチップと併せて発表した。報道元はWIRED（12月1日、12:35: https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/）、TechCrunch（12月1日、時刻不明: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-ai-model-ergo-to-protect-enterprise-exhaust/）、Axios（12月1日、時刻不明: https://www.axios.com/2026/12/01/amazon-ai-price-wars-ergo-open-weight-model）、CNBC（12:45 EST: https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html）、IT Pro（12月1日、時刻不明: https://www.itpro.com/artificial-intelligence/generative-ai/aws-unveils-amazon-ergo-a-new-open-weight-ai-model-for-agentic-coding-tasks）、SiliconANGLE（更新 12:45 EST: https://siliconangle.com/2026/12/01/aws-adds-open-weight-ai-model-ergo-for-agentic-coding-and-complex-workloads/）、VentureBeat（19:48 GMT: https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips）。",
+    "source": ["wired.com", "techcrunch.com", "axios.com", "cnbc.com", "itpro.com", "siliconangle.com", "venturebeat.com"],
+    "count": 7
+  },
+  {
+    "title": "カナダ、AI支援型サイバー攻撃を検知し公共サービスの停止を検討",
+    "summary": "オタワは政府ネットワークで不正な活動を検知し、パッチ適用の間に一部のサイトを一時停止することを検討している。当局は攻撃者も盗まれたデータも確認していない。報道元はBBC（12月1日、12:18 UTC: https://www.bbc.co.uk/news/articles/cqpv9dyxm4e3o）、NPR（12月1日、01:21 ET: https://www.npr.org/2026/12/01/g-s1-156298/canada-suspected-ai-assisted-cyberattack）、TechCrunch（12月1日、15:18 UTC: https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/）、DW（12月1日、時刻不明: https://www.dw.com/en/canada-ai-linked-cyberattacks-target-government-networks/a-80103032）、Radio-Canada（12月1日、時刻不明: https://ici.radio-canada.ca/rci/en/news/2304357/at-least-125-000-files-stolen-from-global-affairs-canada-system-in-cyberattack-source-says）、Euronews（12月1日、時刻不明: https://www.euronews.com/2026/12/01/canadian-government-says-it-was-targeted-by-ai-enabled-cyberattack）。",
+    "source": ["bbc.co.uk", "npr.org", "techcrunch.com", "dw.com", "ici.radio-canada.ca", "euronews.com"],
+    "count": 6
+  },
+  {
+    "title": "Meta、AI搭載のポケット型デバイス「Muse Charm」を販売開始",
+    "summary": "本体価格は299ドルで、Museエージェントを搭載する。Metaは消費者向けAIハードウェア販売の新たな試みとして位置づけている。報道元はCNBC（12月1日、12:42 ET: https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html）、TechCrunch（12月1日、12:11 PST: https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/）、PCMag（12月1日、時刻不明: https://www.pcmag.com/news/meta-opens-orders-for-299-muse-charm-ai-device）、Engadget（12月1日、13:45 EST: https://www.engadget.com/2332605/metas-muse-charm-is-on-sale-now-for-dollar299-but-you-have-to-ask-your-agent-to-buy-one/）、MacRumors（12月1日、10:18 PST: https://www.macrumors.com/2026/12/01/meta-launches-muse-charm/）。",
+    "source": ["cnbc.com", "techcrunch.com", "pcmag.com", "engadget.com", "macrumors.com"],
     "count": 5
   },
   {
-    "title": "エヌビディア、AIチップの輸出管理を強化",
-    "summary": "エヌビディアは、米国外の新興クラウド事業者に対し、AIチップの所在地を追跡するツールの導入を求め、特に中国への横流しを防ぐためコンプライアンス監視を強化する。情報源と時刻（JST）：時事通信、06:05（更新09:07）、https://www.jiji.com/jc/article?k=2026120100116&g=int；テレビ朝日、07:46、https://news.tv-asahi.co.jp/news_international/articles/000551796.html；読売新聞、10:31、https://www.yomiuri.co.jp/economy/20261201-GYT1T00096/；日本テレビ、12:56、https://news.ntv.co.jp/category/international/c330813df42145d59c11bde6bf04d924。",
-    "source": ["jiji.com", "news.tv-asahi.co.jp", "yomiuri.co.jp", "news.ntv.co.jp"],
+    "title": "Anthropic、安全上の理由で次期モデルの学習を延期",
+    "summary": "同社は次期モデルの事前学習を少なくとも6週間延期し、安全性とアラインメントの取り組みを強化すると述べた。報道元はPOLITICO（12月1日、時刻不明: https://www.politico.eu/article/anthropic-delays-release-of-its-next-models-by-at-least-6-weeks/）、Business Standard（12月1日、17:47 IST: https://www.business-standard.com/technology/artificial-intelligence/anthropic-pushes-next-ai-model-to-january-moves-100-staff-to-safety-work-126120100161_1.html）、The Indian Express（12月1日、時刻不明: https://indianexpress.com/article/technology/tech-news-technology/anthropic-delays-its-next-generation-ai-model-over-safety-concerns-10985804/）、The Hindu BusinessLine（12月1日、時刻不明: https://www.thehindubusinessline.com/info-tech/anthropic-delays-next-ai-model-by-six-weeks-to-strengthen-safety-measures/article71763689.ece）、The Times of India（12月1日、時刻不明: https://timesofindia.indiatimes.com/business/india-business/anthropic-delays-next-ai-model-training-to-jan-for-safety-measures/articleshow/136340806.cms）。",
+    "source": ["politico.eu", "business-standard.com", "indianexpress.com", "thehindubusinessline.com", "timesofindia.indiatimes.com"],
+    "count": 5
+  },
+  {
+    "title": "NvidiaとSpaceX、軌道上データセンター向けAIハードウェアを準備",
+    "summary": "Nvidiaは宇宙での動作を想定したGPUシステムを発表し、2027年以降にSpaceXが衛星に搭載して打ち上げる計画を示した。報道元はCNBC（12月1日、05:00 ET: https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html）、TechCrunch（12月1日、13:31 PST: https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/）、Semafor（12月1日、17:32 EST: https://www.semafor.com/article/12/01/2026/nvidia-spacex-plan-data-centers-in-space）、The Verge（12月1日、14:55 UTC: https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space）、Engadget（12月1日、06:34 EST: https://www.engadget.com/2331927/nvidias-kyber-galaxy-gpus-are-designed-for-elon-musks-orbiting-ai-data-centers/）。",
+    "source": ["cnbc.com", "techcrunch.com", "semafor.com", "theverge.com", "engadget.com"],
+    "count": 5
+  },
+  {
+    "title": "保護者ら、学校向け製品からGeminiの削除を求めてGoogleを提訴",
+    "summary": "テキサス州で8世帯がGoogleを提訴し、教育用製品からGeminiを削除するか、学校と保護者が無効化できるよう求めている。報道元はBloomberg（12月1日、時刻不明: https://www.bloomberg.com/news/articles/2026-12-01/google-sued-by-parents-trying-to-keep-ai-out-of-schools）、Engadget（12月1日、16:25 EST: https://www.engadget.com/2332956/google-push-for-ai-in-schools-sparks-class-action-suit-from-parents/）、Mashable（12月1日、時刻不明: https://mashable.com/tech/google-ai-search-lawsuit）、Quartz（12月1日、時刻不明: https://qz.com/parents-sue-google-strip-ai-tools-schools-120126）。",
+    "source": ["bloomberg.com", "engadget.com", "mashable.com", "qz.com"],
     "count": 4
   },
   {
-    "title": "Anthropic、ポスト量子暗号の理論上の攻撃経路を発見、現時点で脅威はなし",
-    "summary": "Anthropicの未公開モデルが、ポスト量子格子暗号で使われる数学問題をより速く解く方法を見つけた。ただし、この発見によって現行の暗号標準を攻撃することはできない。情報源と時刻（JST）：日本経済新聞、12:33、https://www.nikkei.com/article/DGXZQOSG0118K0R01C26A2000000/；Forbes JAPAN、15:45、https://forbesjapan.com/articles/detail/109142；NHK、15:55、https://news.web.nhk/newsweb/na/nd-20261201de84366；朝日新聞、17:00、https://www.asahi.com/articles/ASVD12D7RVD1UHBI014M.html。",
-    "source": ["nikkei.com", "forbesjapan.com", "nhk.or.jp", "asahi.com"],
+    "title": "Xpeng、自社AIチップ「Turing」の他社への販売を検討",
+    "summary": "中国の自動車メーカーXpengは、現行モデルがすべて自社製チップを使用していると述べ、他の自動車・ロボットメーカーへの販売を検討している。報道元はCNBC（12月1日、01:00 EST: https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html）、Quartz（12月1日、時刻不明: https://qz.com/xpeng-turing-ai-chip-rivals-120126）、DigitalToday（12月2日、10:59 KST: https://www.digitaltoday.co.kr/en/view/133664/xpeng-fits-in-house-chips-across-lineup-in-bid-to-break-from-nvidia）、IT Home（12月1日、14:47 CST: https://www.ithome.com/1/035/025.htm）。",
+    "source": ["cnbc.com", "qz.com", "digitaltoday.co.kr", "ithome.com"],
     "count": 4
   },
   {
-    "title": "NGK、半導体製造装置向け部品の生産能力拡大に2,065億円を投資",
-    "summary": "NGKは半導体製造装置向け部品の生産能力を約70％拡大し、日本とマレーシアに新工場を建設する。情報源と時刻（JST）：日本経済新聞、11:26（更新14:47）、https://www.nikkei.com/article/DGXZQOFD0116M0R01C26A2000000/；NHK、15:12、https://news.web.nhk/newsweb/na/nd-20261201de84367；朝日新聞、17:20、https://www.asahi.com/articles/ASVD12DJDVD1ULFA00ZM.html。",
-    "source": ["nikkei.com", "nhk.or.jp", "asahi.com"],
-    "count": 3
+    "title": "AWS、AIエージェントの行動を制限する「Greenlight」を発表",
+    "summary": "プレビュー版のこのサービスは、自動化された推論を使い、企業のルールを検証可能なAIエージェントの制約に変換する。報道元はThe Register（12月1日、時刻不明: https://www.theregister.com/ai-and-ml/2026/12/01/aws-presents-a-new-way-to-rein-in-rogue-agents/5313531）、The Next Web（12月1日、18:32 GMT: https://thenextweb.com/news/aws-greenlight-automated-reasoning-ai-agents）、SiliconANGLE（12月1日、11:30 EST: https://siliconangle.com/2026/12/01/aws-gives-the-green-light-for-autonomous-ai-agents-to-take-control/）、eWeek（12月1日、時刻不明: https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/）。",
+    "source": ["theregister.com", "thenextweb.com", "siliconangle.com", "eweek.com"],
+    "count": 4
   },
   {
-    "title": "中国、高性能歩行ロボットの一部に輸出許可制を導入",
-    "summary": "中国は軍事転用の可能性を理由に、一部の高性能歩行ロボットおよび関連技術・部品・ソフトウェアを輸出許可制の対象とし、12月29日から施行する。情報源と時刻（JST）：時事通信、05:46（更新16:24）、https://www.jiji.com/jc/article?k=2026113001121&g=int；読売新聞、07:30、https://www.yomiuri.co.jp/economy/20261201-GYT1T00064/；NHK、19:44、https://news.web.nhk/newsweb/na/nd-20261201de84643。",
-    "source": ["jiji.com", "yomiuri.co.jp", "nhk.or.jp"],
-    "count": 3
-  },
-  {
-    "title": "[単一情報源] 経産省、データセンター建設に適した土地を事業者に提供へ",
-    "summary": "経産省は、旧工業用地や発電所に隣接する空間など、電力へのアクセスがある土地を事業者に提示し、データセンター建設を加速させる計画だ。確認した国内メディアの中での単一情報源：NHK、23:21 JST、https://news.web.nhk/newsweb/na/nd-20261201de84722。",
-    "source": ["nhk.or.jp"],
+    "title": "【単一ソース】元Anthropic社員、AI開発競争の加速を批判",
+    "summary": "元社員は、同社のAI分野での競争的な加速は危険だと考えて退社したと述べた。確認したメディアの中で単一ソース：Bloomberg（12月1日、23:23 UTC: https://www.bloomberg.com/news/articles/2026-12-01/ex-anthropic-staffer-criticizes-company-for-accelerating-ai-race）。",
+    "source": ["bloomberg.com"],
     "count": 1
   },
   {
-    "title": "[単一情報源] 三菱電機のロボット、パズルキューブを0.081秒で解く",
-    "summary": "同ロボットはパズルキューブを0.081秒で解き、ギネス世界記録に認定された。三菱電機は、この制御技術をフィジカルAIロボットに応用する予定だ。確認した国内メディアの中での単一情報源：読売新聞、20:22 JST、https://www.yomiuri.co.jp/economy/20261201-GYT1T00303/。",
-    "source": ["yomiuri.co.jp"],
+    "title": "【単一ソース】Boltが、Birdがスクーターを撤退させる市場を引き継ぐ",
+    "summary": "Birdは米国と欧州の数十の市場から撤退しており、Boltはその一部の許可を引き継ぐことを狙っている。確認したメディアの中で単一ソース：TechCrunch（12月1日、13:34 PST: https://techcrunch.com/2026/12/01/bolt-moves-in-as-bird-pulls-scooters-from-dozens-of-cities/）。",
+    "source": ["techcrunch.com"],
     "count": 1
   },
   {
-    "title": "[単一情報源] クアルコム、日本にロボティクス研究センターを開設",
-    "summary": "同センターは日本企業と連携し、ロボティクスとフィジカルAIの応用を推進する。確認した国内メディアの中での単一情報源：日本経済新聞、18:47 JST、https://www.nikkei.com/article/DGXZQOUC0148H0R01C26A2000000/。",
-    "source": ["nikkei.com"],
-    "count": 1
-  },
-  {
-    "title": "[単一情報源] KDDI、ローソン店舗をAI処理拠点として活用を検討",
-    "summary": "KDDIは、データの管理と独立性を保つため、ローソンの店舗をAI処理拠点に転換することを検討している。確認した国内メディアの中での単一情報源：日本経済新聞、05:00 JST、https://www.nikkei.com/article/DGXZQOUC302840Q6A131C2000000/。",
-    "source": ["nikkei.com"],
-    "count": 1
-  },
-  {
-    "title": "[単一情報源] 産総研、ナメクジの粘液に着想を得た防雪フィルムを開発",
-    "summary": "研究チームはナメクジの粘液を模倣し、雪や氷を剥がれやすくするフィルムを開発した。2027年に量産技術の確立を目指す。確認した国内メディアの中での単一情報源：日本経済新聞、05:00 JST、https://www.nikkei.com/article/DGXZQOSG135OY0T11C26A1000000/。",
-    "source": ["nikkei.com"],
+    "title": "【単一ソース】FoodMarble、消化検査の拡大に向けて890万ドルを調達",
+    "summary": "同社は調達資金を使い、米国での呼気検査と腸内細菌叢の分析を拡大する。確認した国内外のテクノロジー系メディアの中で単一ソース：TechCrunch（12月1日、時刻不明: https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/）。10件、7件、6件の各水準で必要な3媒体の基準には達しなかった。",
+    "source": ["techcrunch.com"],
     "count": 1
   }
 ]
