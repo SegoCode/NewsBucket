@@ -1,74 +1,62 @@
 [
   {
-    "title": "日本、巨額赤字の官民ファンド「クール・ジャパン」の廃止を検討",
-    "summary": "有識者パネルは、2034年までに基金を閉鎖し、新規投資を停止するよう提言した。累積損失は5,400億円に上る。NHK（12月3日 20:24 JST、https://news.web.nhk/newsweb/na/nd-20261203de85913）、朝日（12月3日 18:09、https://www.asahi.com/articles/ASVD32D9QVD3ULFA01PM.html）、読売（12月3日 21:24、https://www.yomiuri.co.jp/economy/20261203-GYT1T00248）、日経（12月3日 18:19、https://www.nikkei.com/article/DGXZQOUA01AJN0R01C26A2000000/）、テレビ朝日（12月3日 18:44、https://news.tv-asahi.co.jp/news_economy/articles/000552529.html）、毎日（12月3日 20:35、https://mainichi.jp/articles/20261203/k00/00m/020/316000c）、TBS（12月3日 19:14、https://newsdig.tbs.co.jp/articles/withbloomberg/3133045?display=1）、時事（12月3日 20:21、https://www.jiji.com/jc/article?k=2026120304616&g=eco）が報じた。",
-    "source": ["news.web.nhk", "asahi.com", "yomiuri.co.jp", "nikkei.com", "news.tv-asahi.co.jp", "mainichi.jp", "newsdig.tbs.co.jp", "jiji.com"],
-    "count": 8
-  },
-  {
-    "title": "日米、円安への対応で協調",
-    "summary": "日本の財務相と米国の財務長官は、市場を注視し、急激な為替変動に対して行動することで合意した。NHK（12月3日 23:43 JST、12月4日 04:04 更新、https://news.web.nhk/newsweb/na/nd-20261203de85995）、読売（12月4日 00:27、https://www.yomiuri.co.jp/economy/20261204-GYT1T00024/）、日経（12月4日 00:25、https://www.nikkei.com/article/DGXZQOUA03B1O0T01C26A2000000/）、TBS（12月4日 04:07、https://newsdig.tbs.co.jp/articles/-/3133304?display=1）、時事（12月4日 08:33、https://www.jiji.com/jc/article?k=2026120309958&g=eco）が報じた。",
-    "source": ["news.web.nhk", "yomiuri.co.jp", "nikkei.com", "newsdig.tbs.co.jp", "jiji.com"],
+    "title": "日経平均が1週間ぶりに6万円を下回る",
+    "summary": "指数は1,665.17円安の59,944.73円まで下落した。OpenAIの収益目標への懸念から、テクノロジー株と半導体株が売られた。NHK（12月4日、12:08掲載、16:03更新 JST; https://news.web.nhk/newsweb/na/nd-20261204de86181）、日本経済新聞（15:54; https://www.nikkei.com/article/DGXZQOFL045960U6A201C2000000/）、日本テレビ（15:34; https://news.ntv.co.jp/category/economy/2bfc8bcf618048fda2bb111696d2162d）、読売新聞（15:59; https://www.yomiuri.co.jp/economy/20261204-GYT1T00224/）、TBS（14:38; https://newsdig.tbs.co.jp/articles/-/3134738?display=1）。",
+    "source": ["news.web.nhk", "nikkei.com", "news.ntv.co.jp", "yomiuri.co.jp", "newsdig.tbs.co.jp"],
     "count": 5
   },
   {
-    "title": "公取委、ウーバーイーツの排他的取引の疑いを調査",
-    "summary": "公正取引委員会は、店舗で提供される価格と同じ価格をプラットフォームで提供することに同意した飲食店への制限の疑いについて、関係者から聴取した。読売（12月3日 18:05 JST、https://www.yomiuri.co.jp/national/20261203-GYT1T00227）、時事（12月3日 20:14、https://www.jiji.com/jc/article?k=2026120304476&g=eco）、TBS（12月3日 22:00、https://newsdig.tbs.co.jp/articles/-/3133205?display=1）、NHK（12月4日 04:48、https://news.web.nhk/newsweb/na/nd-20261204de86020）が報じた。",
-    "source": ["yomiuri.co.jp", "jiji.com", "newsdig.tbs.co.jp", "news.web.nhk"],
-    "count": 4
+    "title": "日本、低所得の労働者に年間最大10万円の給付を検討",
+    "summary": "2029年度からの計画では、所得に応じて成人1人あたり最大10万円、子ども1人あたり約4万円を支給する。NHK（12月4日、16:18掲載、19:29更新 JST; https://news.web.nhk/newsweb/na/nd-20261204de86338）、TBS（16:07; https://newsdig.tbs.co.jp/articles/withbloomberg/3135246?display=1）、朝日新聞（18:14; https://www.asahi.com/articles/ASVD42VPLVD4ULFA019M.html）、日本経済新聞（17:57; https://www.nikkei.com/article/DGXZQOUA0489K0U6A201C2000000/）、毎日新聞（12月5日、02:04; https://mainichi.jp/articles/20261205/ddm/001/020/115000c）。",
+    "source": ["news.web.nhk", "newsdig.tbs.co.jp", "asahi.com", "nikkei.com", "mainichi.jp"],
+    "count": 5
   },
   {
-    "title": "日本、高度専門職ビザの年収要件を引き上げへ",
-    "summary": "政府は、この在留資格の最低所得要件の引き上げを検討している。経営・管理分野では、初期の基準額が300万円から900万円に引き上がる見通しだ。NHK（12月3日 20:29 JST、https://news.web.nhk/newsweb/na/nd-20261203de85959）、毎日（12月3日 22:33、https://mainichi.jp/articles/20261203/k00/00m/040/346000c）、読売（12月4日 05:00、https://www.yomiuri.co.jp/politics/20261204-GYT1T00054/）が報じた。",
-    "source": ["news.web.nhk", "mainichi.jp", "yomiuri.co.jp"],
+    "title": "日本、米の備蓄制度を改革し2028年までの回復を目指す",
+    "summary": "農林水産省は備蓄期間を5年から3年に短縮し、年間の買い入れ量を増やす。2028年6月までに適正備蓄量の100万トンを回復する計画だ。日本経済新聞（12月4日、15:05 JST; https://www.nikkei.com/article/DGXZQOUA042QE0U6A201C2000000/）、テレビ朝日（15:24; https://news.tv-asahi.co.jp/news_economy/articles/000552766.html）、時事通信（18:08; https://www.jiji.com/jc/article?k=2026120404144&g=eco）、NHK（18:23; https://news.web.nhk/newsweb/na/nd-20261204de86373）、朝日新聞（20:03; https://www.asahi.com/articles/ASVD433GTVD4ULFA00MM.html）。",
+    "source": ["nikkei.com", "news.tv-asahi.co.jp", "jiji.com", "news.web.nhk", "asahi.com"],
+    "count": 5
+  },
+  {
+    "title": "ホテル、日本在住の韓国人永住者にパスポート提示を求めたことを謝罪し賠償に合意",
+    "summary": "神戸地方裁判所は、日本に住所を持つ永住者にパスポートの提示を求め、日本名の使用のみを認めたことを差別的と判断した。ホテルは30万円を支払う。朝日新聞（12月4日、12:49掲載、17:43更新 JST; https://www.asahi.com/articles/ASVD40HNNVD4PIHB001M.html）、共同通信（18:17; https://english.kyodonews.net/articles/-/93566）、毎日新聞（19:36; https://mainichi.jp/articles/20261204/k00/00m/040/310000c）。",
+    "source": ["asahi.com", "english.kyodonews.net", "mainichi.jp"],
     "count": 3
   },
   {
-    "title": "三菱自、軽自動車約22万台をリコール",
-    "summary": "同社は、発電機部品の欠陥により エンジンが停止するおそれがあるとして、eKおよびDayzの計220,075台を回収する。毎日（12月3日 15:47 JST、https://mainichi.jp/articles/20261203/kyd/00m/020/015000c）、テレビ朝日（12月3日 17:06、https://news.tv-asahi.co.jp/news_economy/articles/000552518.html）、読売（12月4日 07:50、https://www.yomiuri.co.jp/economy/20261204-GYT1T00062）が報じた。",
-    "source": ["mainichi.jp", "news.tv-asahi.co.jp", "yomiuri.co.jp"],
+    "title": "福岡県議会の出張経費調査で、通訳・ガイド費の水増し請求が発覚",
+    "summary": "議員の宿泊費や食費を隠すため、ガイドや通訳の請求書が水増しされた疑いがある。NHKによると、この慣行は少なくとも4年間続いていた。読売新聞（12月4日、14:14 JST; https://www.yomiuri.co.jp/local/kyushu/news/20261204-GYS1T00127）、毎日新聞（14:58; https://mainichi.jp/articles/20261204/k00/00m/040/134000c）、NHK（12月5日、05:02; https://news.web.nhk/newsweb/na/nd-20261204de86639）。",
+    "source": ["yomiuri.co.jp", "mainichi.jp", "news.web.nhk"],
     "count": 3
   },
   {
-    "title": "日本、高齢者の年齢区分の見直しへ",
-    "summary": "厚生労働省は、社会保障・雇用政策における年齢区分を見直すためのワーキンググループを設置し、初会合は12月8日に開催される。時事（12月4日 12:11 JST、https://www.jiji.com/jc/article?k=2026120403983&g=eco）、日経（12月4日 12:33、https://www.nikkei.com/article/DGXZQOUA041HQ0U6A201C2000000/）、朝日（12月4日 13:15、https://www.asahi.com/articles/ASVD413LCVD4UTFL003M.html）が報じた。",
-    "source": ["jiji.com", "nikkei.com", "asahi.com"],
+    "title": "東京の業者へのサイバー攻撃で、子育て支援券8,734万円分が盗まれる",
+    "summary": "子育て支援制度の委託業者への侵入により、約1万1,000世帯分のデジタル支援券が不正に取得され、その多くがすでに使用された。個人情報の漏えいは確認されていない。テレビ朝日（12月4日、19:12 JST; https://news.tv-asahi.co.jp/news_society/articles/000552835.html）、NHK（19:35; https://news.web.nhk/newsweb/na/nd-20261204de86566）、毎日新聞（20:33; https://mainichi.jp/articles/20261204/k00/00m/040/341000c）。",
+    "source": ["news.tv-asahi.co.jp", "news.web.nhk", "mainichi.jp"],
     "count": 3
   },
   {
-    "title": "経営難の私立大学に新規募集停止を勧告できる制度を提案",
-    "summary": "文部科学省は、経営破綻のおそれがある私立大学に新規募集の停止を勧告し、従わない場合は法人名を公表する仕組みを準備している。読売（12月4日 05:00 JST、https://www.yomiuri.co.jp/kyoiku/kyoiku/news/20261203-GYT1T00372/）およびNHK（12月4日 11:23、https://news.web.nhk/newsweb/na/nd-20261204de86117）が報じた。",
-    "source": ["yomiuri.co.jp", "news.web.nhk"],
+    "title": "京王電鉄、営業利益の予想を20億円下方修正",
+    "summary": "同社は今期の営業利益予想を490億円に引き下げた。サイバー攻撃後のホテル予約の一時的な減少などを要因に挙げた。日本経済新聞（12月4日、19:13、20:58更新 JST; https://www.nikkei.com/article/DGXZQOUB04AR00U6A201C2000000/）、NHK（19:23; https://news.web.nhk/newsweb/na/nd-20261204de86551）。",
+    "source": ["nikkei.com", "news.web.nhk"],
     "count": 2
   },
   {
-    "title": "福岡で時速179kmの死亡事故、運転手を逮捕",
-    "summary": "22歳の男が、2025年1月に起きた1人死亡・1人負傷の事故で逮捕された。警察は、男が時速179kmで運転していたとみている。毎日（12月3日 15:32 JST、https://mainichi.jp/articles/20261203/k00/00m/310/119000c）およびNHK（12月4日 13:40、https://news.web.nhk/newsweb/na/nd-20261204de86073）が報じた。",
-    "source": ["mainichi.jp", "news.web.nhk"],
+    "title": "家事代行会社Bearsへの不正侵入で、18万3,886人の利用者と従業員のデータが流出",
+    "summary": "流出したデータには、氏名、住所、電話番号、銀行口座、鍵の管理に関する情報が含まれる。同社はクレジットカード情報は含まれていないとしている。NHK（12月4日、22:24 JST; https://news.web.nhk/newsweb/na/nd-20261204de86630）、日本経済新聞（12月5日、00:38; https://www.nikkei.com/article/DGXZQOUC04CHX0U6A201C2000000/）。",
+    "source": ["news.web.nhk", "nikkei.com"],
     "count": 2
   },
   {
-    "title": "福岡県議の宿泊費を隠すため書類偽造の疑い、捜査",
-    "summary": "県議会事務局が、航空券代や事務経費を水増しして、当時の議長のスイートルームを含む高額ホテルの宿泊を隠していた疑いがある。NHK（12月4日 08:42 JST、12月4日 12:44 更新、https://news.web.nhk/newsweb/na/nd-20261204de86058）および読売（12月4日 12:01、https://www.yomiuri.co.jp/national/20261204-GYT1T00124/）が報じた。",
-    "source": ["news.web.nhk", "yomiuri.co.jp"],
+    "title": "ホテル運営会社Crooz へのサイバー攻撃で、宿泊客約4,000件の記録（パスポート番号を含む）が流出",
+    "summary": "クラウドサーバーへの不正アクセスにより、EC関連の記録約150件と、従業員および元従業員約1,000件も流出した。NHK（12月4日、22:47 JST; https://news.web.nhk/newsweb/na/nd-20261204de86628）、日本経済新聞（12月5日、01:31; https://www.nikkei.com/article/DGXZQOUC04CK50U6A201C2000000/）。",
+    "source": ["news.web.nhk", "nikkei.com"],
     "count": 2
   },
   {
-    "title": "自治体の80％が、居住地以外と結びつく新たな住民登録制度への参加を希望",
-    "summary": "総務大臣は、居住地以外の地域との継続的なつながりを促すための制度に、80％の自治体が関心を示したと述べた。NHK（12月4日 13:56 JST、https://news.web.nhk/newsweb/na/nd-20261204de86240）が報じた。",
-    "source": ["news.web.nhk"],
-    "count": 1
-  },
-  {
-    "title": "不登校の15歳、乗馬セラピーで居場所を見つける",
-    "summary": "NHKは、宮崎県で中学校に通えなくなっていた生徒が、乗馬セラピーのプログラムで居場所と役割を見つけた経緯を伝えた。NHK（12月3日 18:01 JST、https://news.web.nhk/newsweb/na/nd-20261202de84905）。",
-    "source": ["news.web.nhk"],
-    "count": 1
-  },
-  {
-    "title": "世界の大手パワー半導体企業トップが来日し、国内市場に関心",
-    "summary": "朝日新聞は、世界の主要パワー半導体メーカー2社の最高経営責任者に、日本産業の機会についてインタビューした。朝日（12月4日 06:00 JST、https://www.asahi.com/articles/ASVD22Q0YVD2ULFA02BM.html）。最低限のカバー率は件数1、2、3で満たされ、4、5、8では満たされなかった。各レベルで検証済みの事例が1件ずつある。",
-    "source": ["asahi.com"],
-    "count": 1
+    "title": "楽天証券、情報流出の被害者への補償を検討",
+    "summary": "金銭的被害が確認された場合は補償を検討する方針だ。みずほおよび楽天グループと共同で調査チームを設立した。日本経済新聞（12月4日、17:28、18:52更新 JST; https://www.nikkei.com/article/DGXZQOUB043850U6A201C2000000/）、TBS（19:24; https://newsdig.tbs.co.jp/articles/-/3136086?display=1）。",
+    "source": ["nikkei.com", "newsdig.tbs.co.jp"],
+    "count": 2
   }
 ]
